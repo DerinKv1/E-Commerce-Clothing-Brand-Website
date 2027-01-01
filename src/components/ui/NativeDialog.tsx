@@ -231,6 +231,7 @@ export function NativeDialog({
     <dialog
       ref={dialogRef}
       closedby="any"
+      data-lenis-prevent=""
       aria-labelledby={labelledBy}
       aria-label={!labelledBy ? ariaLabel : undefined}
       className={combinedClassName}

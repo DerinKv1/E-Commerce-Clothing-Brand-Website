@@ -11,6 +11,8 @@ import { MobileMenuDrawer } from "@/components/layout/MobileMenuDrawer";
 import { CartDrawer } from "@/components/overlays/CartDrawer";
 import { SearchModal } from "@/components/overlays/SearchModal";
 import { SizeGuideModal } from "@/components/overlays/SizeGuideModal";
+import { EditorialProgressRail } from "@/components/motion/EditorialChoreography";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { OverlayProvider } from "@/components/providers/OverlayProvider";
 import { StoreProvider } from "@/components/providers/StoreProvider";
@@ -74,10 +76,12 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="overflow-x-clip bg-canvas font-sans text-ink antialiased">
+        <SmoothScrollProvider />
         <MotionProvider>
           <StoreProvider>
             <ToastProvider>
               <OverlayProvider>
+                <EditorialProgressRail />
                 <a href="#main-content" className="skip-link">
                   İçeriğe geç
                 </a>
