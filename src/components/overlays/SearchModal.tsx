@@ -12,7 +12,7 @@ import { filterAndSortProducts } from "@/lib/filters";
 import { formatTRY } from "@/lib/format";
 
 const MAX_INSTANT_RESULTS = 6;
-const QUICK_SUGGESTIONS = ["480", "kemik", "hoodie", "yıkamalı", "şapka"] as const;
+const QUICK_SUGGESTIONS = ["SILENTIUM", "480", "ceket", "pantolon", "lacivert", "baskılı"] as const;
 
 export function SearchModal() {
   const router = useRouter();
@@ -98,7 +98,7 @@ export function SearchModal() {
               autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Ürün, renk, kalıp veya GSM ara (ör. 480, şapka)"
+              placeholder="Ürün, renk, kalıp veya GSM ara (ör. 480, ceket, pantolon)"
               autoComplete="off"
               enterKeyHint="search"
               className="w-full py-2 pr-3 pl-10 text-ink placeholder:text-ink-muted"

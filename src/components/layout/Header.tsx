@@ -16,18 +16,15 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "Mağaza", href: "/magaza" },
-  { label: "Tişört", href: "/magaza?kategori=t-shirt", category: "t-shirt" },
+  { label: "Baskılı", href: "/magaza?kategori=tisort", category: "tisort" },
+  {
+    label: "Basic",
+    href: "/magaza?kategori=basic-tisort",
+    category: "basic-tisort",
+  },
   { label: "Hoodie", href: "/magaza?kategori=hoodie", category: "hoodie" },
-  {
-    label: "Sweatshirt",
-    href: "/magaza?kategori=sweatshirt",
-    category: "sweatshirt",
-  },
-  {
-    label: "Zip Hoodie",
-    href: "/magaza?kategori=zip-hoodie",
-    category: "zip-hoodie",
-  },
+  { label: "Ceket", href: "/magaza?kategori=ceket", category: "ceket" },
+  { label: "Pantolon", href: "/magaza?kategori=pantolon", category: "pantolon" },
   { label: "Lookbook", href: "/lookbook" },
 ];
 

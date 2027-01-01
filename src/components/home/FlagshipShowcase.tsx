@@ -5,10 +5,10 @@ import { PRODUCTS } from "@/lib/catalog";
 import { formatTRY } from "@/lib/format";
 
 const FLAGSHIP_SLUGS = [
-  "kemik-480-oversize-hoodie",
-  "siyah-520-heavy-hoodie",
-  "antrasit-300-yikamali-tee",
-  "siyah-500-zip-hoodie",
+  "silentium-290-tisort",
+  "umbra-480-hoodie",
+  "vectis-twill-is-ceketi",
+  "amplum-baggy-gabardin-pantolon",
 ] as const;
 
 export function FlagshipShowcase() {
@@ -26,7 +26,7 @@ export function FlagshipShowcase() {
         <div className="flex flex-col gap-3 border-b border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
-              04 / İmza Parçalar
+              05 / İmza Parçalar
             </p>
             <h2
               id="flagship-heading"

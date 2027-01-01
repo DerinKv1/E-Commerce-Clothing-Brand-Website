@@ -331,11 +331,7 @@ export function LookbookClient() {
                                                 size
                                               )
                                             }
-                                            className={`inline-flex min-h-10 items-center justify-center rounded-[2px] border px-2.5 font-mono text-xs font-medium transition-colors ${
-                                              size === "Tek Beden"
-                                                ? "min-w-22"
-                                                : "min-w-10"
-                                            } ${
+                                            className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-[2px] border px-2.5 font-mono text-xs font-medium transition-colors ${
                                               soldOut
                                                 ? "cursor-not-allowed border-hairline bg-surface text-ink-muted line-through opacity-75"
                                                 : isSelected
@@ -436,7 +432,7 @@ export function LookbookClient() {
               Koleksiyon
             </p>
             <h2 className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
-              Tüm 14 parçayı filtreleyerek keşfedin
+              Tüm 25 parçayı filtreleyerek keşfedin
             </h2>
           </div>
           <Link

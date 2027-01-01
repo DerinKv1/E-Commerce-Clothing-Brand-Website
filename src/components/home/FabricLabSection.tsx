@@ -16,10 +16,10 @@ const FABRICS = [
     title: "Penye Süprem",
     description:
       "Sık örülmüş mat yüzey, tok yaka ribanası ve yıkama sonrası formunu koruyan dengeli gramaj. Günlük tişört koleksiyonunun temel taşı.",
-    usage: "Boxy & Relaxed Tişörtler",
+    usage: "Baskılı & Basic Tişörtler",
     src: "/images/details/fabric-jersey-280gsm.png",
     alt: "280–300 GSM ağır penye süprem pamuklu örme kumaş makro dokusu",
-    href: "/magaza?kategori=t-shirt",
+    href: "/magaza?kategori=tisort",
     linkLabel: "Tişörtleri İncele",
   },
   {
@@ -38,19 +38,19 @@ const FABRICS = [
     linkLabel: "Hoodie ve Sweatshirtler",
   },
   {
-    id: "canvas-16oz",
-    tabLabel: "16 oz Kanvas",
-    subtitle: "Ağır Dokuma",
-    weight: "16 oz Kanvas",
-    weave: "Ham Pamuklu Duck Kanvas · 10 oz Twill",
-    title: "Ham Pamuklu Ağır Dokuma",
+    id: "twill-gabardin",
+    tabLabel: "340–420 GSM",
+    subtitle: "Twill & Gabardin",
+    weight: "340–420 GSM",
+    weave: "Fırçalanmış Twill · Sık Dokuma Gabardin",
+    title: "Ağır Dokuma Twill & Gabardin",
     description:
-      "Günlük yük altında sarkmayan yoğun duck kanvas ve yıkamalı 10 oz twill yüzey. Stüdyo çanta ve 6 panelli şapka formunun taşıyıcısı.",
-    usage: "Stüdyo Çanta & 6 Panelli Şapka",
+      "Denim dışı sık dokuma twill ve gabardin yüzeyler. Formunu koruyan boxy iş ceketi omuz yapısı ve dökümlü kumaş pantolon silüetleri.",
+    usage: "Boxy İş Ceketi & Kumaş Pantolon",
     src: "/images/details/fabric-canvas-16oz.png",
-    alt: "16 oz ağır dokuma ham pamuklu kanvas kumaş makro dokusu",
-    href: "/magaza?kategori=aksesuar",
-    linkLabel: "Aksesuarları İncele",
+    alt: "340–420 GSM ağır dokuma twill ve gabardin kumaş makro dokusu",
+    href: "/magaza?kategori=ceket",
+    linkLabel: "Ceket ve Pantolonlar",
   },
 ] as const;
 
@@ -91,7 +91,7 @@ export function FabricLabSection() {
         <div className="flex flex-col gap-6 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
-              02 / Kumaş Laboratuvarı
+              03 / Kumaş Laboratuvarı
             </p>
             <h2
               id="fabric-lab-heading"

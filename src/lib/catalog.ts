@@ -1,9 +1,13 @@
 export type CategorySlug =
-  | "t-shirt"
+  | "tisort"
+  | "basic-tisort"
   | "hoodie"
   | "sweatshirt"
   | "zip-hoodie"
-  | "aksesuar";
+  | "ceket"
+  | "pantolon";
+
+export type ProductSeries = "basic" | "graphic";
 
 export type ColorToken =
   | "kemik"
@@ -11,11 +15,15 @@ export type ColorToken =
   | "toprak"
   | "haki"
   | "antrasit"
-  | "siyah";
+  | "siyah"
+  | "lacivert"
+  | "bordo"
+  | "adacayi"
+  | "tas-mavi";
 
-export type FitType = "Boxy" | "Oversize" | "Relaxed" | "Tek Beden";
+export type FitType = "Boxy" | "Oversize" | "Relaxed" | "Straight" | "Baggy";
 
-export type SizeLabel = "XS" | "S" | "M" | "L" | "XL" | "Tek Beden";
+export type SizeLabel = "XS" | "S" | "M" | "L" | "XL";
 
 export interface ColorMeta {
   token: ColorToken;
@@ -48,6 +56,8 @@ export interface Product {
   sku: string;
   name: string;
   category: CategorySlug;
+  series: ProductSeries;
+  printTitle?: string;
   price: number;
   gsmValue: number;
   gsmLabel: string;
@@ -63,6 +73,8 @@ export interface Product {
   siblingSlugs: readonly string[];
   image: string;
   imageAlt: string;
+  backImage?: string;
+  backAlt?: string;
   detailImage: string;
   detailAlt: string;
   detailCaption?: string;
@@ -83,20 +95,14 @@ export const APPAREL_SIZES: readonly SizeLabel[] = [
   "XL",
 ];
 
-export const ALL_SIZES: readonly SizeLabel[] = [
-  "XS",
-  "S",
-  "M",
-  "L",
-  "XL",
-  "Tek Beden",
-];
+export const ALL_SIZES: readonly SizeLabel[] = ["XS", "S", "M", "L", "XL"];
 
 export const ALL_FITS: readonly FitType[] = [
   "Boxy",
   "Oversize",
   "Relaxed",
-  "Tek Beden",
+  "Straight",
+  "Baggy",
 ];
 
 export const COLOR_META: Record<ColorToken, ColorMeta> = {
@@ -126,6 +132,30 @@ export const COLOR_META: Record<ColorToken, ColorMeta> = {
     hex: "#585D4A",
     needsBorder: false,
   },
+  adacayi: {
+    token: "adacayi",
+    label: "Adaçayı",
+    hex: "#6F7F72",
+    needsBorder: false,
+  },
+  "tas-mavi": {
+    token: "tas-mavi",
+    label: "Puslu Mavi",
+    hex: "#6E8291",
+    needsBorder: false,
+  },
+  lacivert: {
+    token: "lacivert",
+    label: "Gece Lacivert",
+    hex: "#1F2A3C",
+    needsBorder: false,
+  },
+  bordo: {
+    token: "bordo",
+    label: "Mürdüm Bordo",
+    hex: "#5C2C35",
+    needsBorder: false,
+  },
   antrasit: {
     token: "antrasit",
     label: "Antrasit",
@@ -142,24 +172,35 @@ export const COLOR_META: Record<ColorToken, ColorMeta> = {
 
 export const CATEGORIES: readonly CategoryMeta[] = [
   {
-    slug: "t-shirt",
-    label: "Ağır Gramajlı Tişört",
-    shortLabel: "Tişört",
+    slug: "tisort",
+    label: "Baskılı Tişört",
+    shortLabel: "Baskılı Tişört",
     description:
-      "Formunu koruyan kalın süprem örgü, tok yaka ribanası ve günlük katmanlamaya uygun kesimler.",
+      "Latince ve çok dilli mikro tipografi ile geometrik stüdyo çizimleri. 280–300 GSM nefes alan su bazlı baskı.",
+    gsmRange: "280–300 GSM",
+    priceRange: "₺1.390–₺1.590",
+    coverImage: "/images/products/silentium-290-tisort.png",
+    coverAlt: "SILENTIUM 290 GSM Gece Lacivert baskılı tişört stüdyo görünümü",
+  },
+  {
+    slug: "basic-tisort",
+    label: "Basic Tişört",
+    shortLabel: "Basic Tişört",
+    description:
+      "Formunu koruyan kalın süprem örgü, tok yaka ribanası ve baskısız sade günlük kesimler.",
     gsmRange: "280–300 GSM",
     priceRange: "₺1.190–₺1.490",
     coverImage: "/images/products/kemik-280-boxy-tee.png",
-    coverAlt: "Kemik 280 Boxy Tişört stüdyo görünümü",
+    coverAlt: "Kemik 280 Boxy Basic Tişört stüdyo görünümü",
   },
   {
     slug: "hoodie",
     label: "Oversize Hoodie",
     shortLabel: "Hoodie",
     description:
-      "İç yüzeyi ilmekli ağır üç iplik şardonsuz kumaş, çift katlı kapüşon ve düşük omuz hattı.",
+      "İç yüzeyi ilmekli ağır üç iplik şardonsuz kumaş, çift katlı kapüşon; düz ve sırt baskılı seçenekler.",
     gsmRange: "460–520 GSM",
-    priceRange: "₺2.690–₺3.290",
+    priceRange: "₺2.690–₺3.490",
     coverImage: "/images/products/siyah-520-heavy-hoodie.png",
     coverAlt: "Yıkamalı Siyah 520 Hoodie stüdyo görünümü",
   },
@@ -170,9 +211,9 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     description:
       "Yüksek gramajlı tok duruş, sade bisiklet yaka mimarisi ve zamanla yumuşayan pamuk yüzeyi.",
     gsmRange: "460–480 GSM",
-    priceRange: "₺2.390–₺2.590",
-    coverImage: "/images/products/kemik-460-crewneck.png",
-    coverAlt: "Kemik 460 Boxy Crewneck stüdyo görünümü",
+    priceRange: "₺2.390–₺2.790",
+    coverImage: "/images/products/solis-480-crewneck.png",
+    coverAlt: "SOLIS 480 Adaçayı crewneck sweatshirt stüdyo görünümü",
   },
   {
     slug: "zip-hoodie",
@@ -186,15 +227,26 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     coverAlt: "Yıkamalı Siyah 500 Zip Hoodie stüdyo görünümü",
   },
   {
-    slug: "aksesuar",
-    label: "Aksesuar",
-    shortLabel: "Aksesuar",
+    slug: "ceket",
+    label: "Ceket",
+    shortLabel: "Ceket",
     description:
-      "Günlük kullanıma dayanıklı ağır dokuma pamuk twill şapka ve 16 oz kanvas stüdyo çanta.",
-    gsmRange: "10–16 oz",
-    priceRange: "₺790–₺990",
-    coverImage: "/images/products/heavy-16oz-canvas-studio-tote.png",
-    coverAlt: "Heavy 16oz Canvas Studio Tote stüdyo görünümü",
+      "Ağır dokuma pamuk twill iş ceketi ve mat teknik kumaş kapüşonlu rüzgârlık.",
+    gsmRange: "340–420 GSM",
+    priceRange: "₺4.290–₺4.690",
+    coverImage: "/images/products/vectis-twill-is-ceketi.png",
+    coverAlt: "VECTIS Gece Lacivert twill iş ceketi stüdyo görünümü",
+  },
+  {
+    slug: "pantolon",
+    label: "Kumaş Pantolon",
+    shortLabel: "Pantolon",
+    description:
+      "Kot olmayan, straight pileli ve baggy gabardin formlarda dokuma günlük pantolonlar.",
+    gsmRange: "310–380 GSM",
+    priceRange: "₺2.890–₺3.190",
+    coverImage: "/images/products/rectus-straight-pileli-pantolon.png",
+    coverAlt: "RECTUS Antrasit straight pileli kumaş pantolon stüdyo görünümü",
   },
 ];
 
@@ -207,20 +259,30 @@ const STANDARD_CARE_KNIT: readonly string[] = [
   "Düşük ısıda, baskısız yüzeyden tersten ütüleyin.",
 ];
 
-const STANDARD_CARE_ACCESSORY: readonly string[] = [
-  "Lokal lekeleri nemli bez ve hafif sabunla nazikçe silin.",
-  "Makinede yıkamayın ve sıkma işlemi uygulamayın.",
-  "Doğrudan güneş ışığından uzak, düz veya askıda kurutun.",
+const STANDARD_CARE_WOVEN: readonly string[] = [
+  "30°C'de hassas programda ters çevirerek yıkayın veya kuru temizleme yapın.",
+  "Ağartıcı ve kurutma makinesi kullanmayın.",
+  "Askıda formunu koruyarak gölgede kurutun.",
+  "Orta-düşük ısıda, buhar destekli ve tersten ütüleyin.",
 ];
 
 const STANDARD_SHIPPING_NOTE =
   "İstanbul içi ve yurt geneli standart kargo ₺149; indirim sonrası ₺2.500 ve üzeri siparişlerde ücretsizdir. Ekspres kargo ₺249'dur (demo sipariştir, gerçek gönderim yapılmaz).";
 
-const TEE_SIBLINGS = [
+const BASIC_TEE_SIBLINGS = [
   "kemik-280-boxy-tee",
   "zeytin-280-boxy-tee",
   "toprak-290-relaxed-tee",
   "antrasit-300-yikamali-tee",
+] as const;
+
+const GRAPHIC_TEE_SIBLINGS = [
+  "silentium-290-tisort",
+  "fatum-290-tisort",
+  "forma-280-tisort",
+  "tempo-290-tisort",
+  "kobo-300-tisort",
+  "aether-280-tisort",
 ] as const;
 
 const HOODIE_SIBLINGS = [
@@ -228,11 +290,14 @@ const HOODIE_SIBLINGS = [
   "kemik-480-oversize-hoodie",
   "haki-480-boxy-hoodie",
   "siyah-520-heavy-hoodie",
+  "noctis-500-sirt-baskili-hoodie",
+  "umbra-480-hoodie",
 ] as const;
 
 const CREWNECK_SIBLINGS = [
   "kemik-460-crewneck",
   "antrasit-480-crewneck",
+  "solis-480-crewneck",
 ] as const;
 
 const ZIP_SIBLINGS = [
@@ -240,12 +305,24 @@ const ZIP_SIBLINGS = [
   "siyah-500-zip-hoodie",
 ] as const;
 
+const JACKET_SIBLINGS = [
+  "vectis-twill-is-ceketi",
+  "nimbus-teknik-ruzgarlik",
+] as const;
+
+const TROUSER_SIBLINGS = [
+  "rectus-straight-pileli-pantolon",
+  "amplum-baggy-gabardin-pantolon",
+] as const;
+
 export const PRODUCTS: readonly Product[] = [
+  // --- BASIC TIŞÖRT (4) ---
   {
     slug: "kemik-280-boxy-tee",
     sku: "KORA-TS-280-KMK",
     name: "Kemik 280 Boxy Tişört",
-    category: "t-shirt",
+    category: "basic-tisort",
+    series: "basic",
     price: 1190,
     gsmValue: 280,
     gsmLabel: "280 GSM",
@@ -254,17 +331,17 @@ export const PRODUCTS: readonly Product[] = [
     color: "kemik",
     colorLabel: "Kemik",
     featured: true,
-    featuredOrder: 1,
+    featuredOrder: 3,
     releaseOrder: 10,
     sizes: APPAREL_SIZES,
     stock: { XS: 4, S: 6, M: 8, L: 5, XL: 2 },
-    siblingSlugs: TEE_SIBLINGS.filter((s) => s !== "kemik-280-boxy-tee"),
+    siblingSlugs: BASIC_TEE_SIBLINGS.filter((s) => s !== "kemik-280-boxy-tee"),
     image: "/images/products/kemik-280-boxy-tee.png",
-    imageAlt: "Kemik rengi 280 GSM boxy kesim ağır gramajlı tişört",
+    imageAlt: "Kemik rengi 280 GSM boxy kesim ağır gramajlı basic tişört",
     detailImage: "/images/details/fabric-jersey-280gsm.png",
     detailAlt: "280 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
     description:
-      "Kemik tonunda 280 GSM ağır süprem pamuklu kumaştan üretilen boxy tişört. Geniş omuz hattı ve kısa-dengeli gövde boyuyla tek başına ya da dış katmanların altında net bir siluet kurar.",
+      "Kemik tonunda 280 GSM ağır süprem pamuklu kumaştan üretilen boxy basic tişört. Geniş omuz hattı ve kısa-dengeli gövde boyuyla tek başına ya da dış katmanların altında net bir siluet kurar.",
     composition: "%100 pamuk, sık örülmüş mat yüzeyli ağır süprem jarse (280 GSM).",
     fitNotes:
       "Boxy kesim: gövdede geniş, boyda dengelidir. Daha oturmuş bir duruş için bir beden küçük tercih edilebilir.",
@@ -275,7 +352,8 @@ export const PRODUCTS: readonly Product[] = [
     slug: "zeytin-280-boxy-tee",
     sku: "KORA-TS-280-ZYT",
     name: "Zeytin 280 Boxy Tişört",
-    category: "t-shirt",
+    category: "basic-tisort",
+    series: "basic",
     price: 1290,
     gsmValue: 280,
     gsmLabel: "280 GSM",
@@ -284,17 +362,17 @@ export const PRODUCTS: readonly Product[] = [
     color: "haki",
     colorLabel: "Haki",
     featured: false,
-    featuredOrder: 9,
+    featuredOrder: 12,
     releaseOrder: 11,
     sizes: APPAREL_SIZES,
     stock: { XS: 2, S: 5, M: 6, L: 4, XL: 0 },
-    siblingSlugs: TEE_SIBLINGS.filter((s) => s !== "zeytin-280-boxy-tee"),
+    siblingSlugs: BASIC_TEE_SIBLINGS.filter((s) => s !== "zeytin-280-boxy-tee"),
     image: "/images/products/zeytin-280-boxy-tee.png",
-    imageAlt: "Zeytin haki rengi 280 GSM boxy kesim ağır gramajlı tişört",
+    imageAlt: "Zeytin haki rengi 280 GSM boxy kesim ağır gramajlı basic tişört",
     detailImage: "/images/details/fabric-jersey-280gsm.png",
     detailAlt: "280 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
     description:
-      "Mat zeytin haki tonunda 280 GSM ağır süprem tişört. Kalın ribana yaka bandı ilk yıkamadan sonra sarkmadan formunu korur ve açık tonlu katmanlarla kolay eşleşir.",
+      "Mat zeytin haki tonunda 280 GSM ağır süprem basic tişört. Kalın ribana yaka bandı ilk yıkamadan sonra sarkmadan formunu korur ve açık tonlu katmanlarla kolay eşleşir.",
     composition: "%100 pamuk, sık örülmüş mat yüzeyli ağır süprem jarse (280 GSM).",
     fitNotes:
       "Boxy kesim: düşük omuz ve geniş gövde hacmi sunar. Günlük bedeninizi alabilirsiniz.",
@@ -305,7 +383,8 @@ export const PRODUCTS: readonly Product[] = [
     slug: "toprak-290-relaxed-tee",
     sku: "KORA-TS-290-TPR",
     name: "Toprak 290 Rahat Kesim Tişört",
-    category: "t-shirt",
+    category: "basic-tisort",
+    series: "basic",
     price: 1390,
     gsmValue: 290,
     gsmLabel: "290 GSM",
@@ -314,17 +393,17 @@ export const PRODUCTS: readonly Product[] = [
     color: "toprak",
     colorLabel: "Toprak",
     featured: false,
-    featuredOrder: 10,
+    featuredOrder: 13,
     releaseOrder: 12,
     sizes: APPAREL_SIZES,
     stock: { XS: 0, S: 4, M: 7, L: 3, XL: 2 },
-    siblingSlugs: TEE_SIBLINGS.filter((s) => s !== "toprak-290-relaxed-tee"),
+    siblingSlugs: BASIC_TEE_SIBLINGS.filter((s) => s !== "toprak-290-relaxed-tee"),
     image: "/images/products/toprak-290-relaxed-tee.png",
-    imageAlt: "Toprak kahvesi rengi 290 GSM rahat kesim tişört",
+    imageAlt: "Toprak kahvesi rengi 290 GSM rahat kesim basic tişört",
     detailImage: "/images/details/fabric-jersey-280gsm.png",
     detailAlt: "280–300 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
     description:
-      "Kuru toprak tonunda 290 GSM rahat kesim tişört. Boxy forma göre biraz daha uzun gövde hattı ve tok düşüşüyle sıcak taş ve kemik katmanlarla doğal bir kontrast yaratır.",
+      "Kuru toprak tonunda 290 GSM rahat kesim basic tişört. Boxy forma göre biraz daha uzun gövde hattı ve tok düşüşüyle sıcak taş ve kemik katmanlarla doğal bir kontrast yaratır.",
     composition: "%100 pamuk, tok tutumlu ağır süprem jarse (290 GSM).",
     fitNotes:
       "Relaxed kesim: omuzdan aşağı düz ve rahat iner. Standart günlük bedeninizi tercih edin.",
@@ -335,7 +414,8 @@ export const PRODUCTS: readonly Product[] = [
     slug: "antrasit-300-yikamali-tee",
     sku: "KORA-TS-300-ANT",
     name: "Antrasit 300 Yıkamalı Tişört",
-    category: "t-shirt",
+    category: "basic-tisort",
+    series: "basic",
     price: 1490,
     gsmValue: 300,
     gsmLabel: "300 GSM",
@@ -343,29 +423,226 @@ export const PRODUCTS: readonly Product[] = [
     fit: "Oversize",
     color: "antrasit",
     colorLabel: "Antrasit",
-    featured: true,
-    featuredOrder: 4,
+    featured: false,
+    featuredOrder: 11,
     releaseOrder: 14,
     sizes: APPAREL_SIZES,
     stock: { XS: 3, S: 4, M: 5, L: 6, XL: 2 },
-    siblingSlugs: TEE_SIBLINGS.filter((s) => s !== "antrasit-300-yikamali-tee"),
+    siblingSlugs: BASIC_TEE_SIBLINGS.filter((s) => s !== "antrasit-300-yikamali-tee"),
     image: "/images/products/antrasit-300-yikamali-tee.png",
-    imageAlt: "Yıkamalı antrasit rengi 300 GSM oversize tişört",
+    imageAlt: "Yıkamalı antrasit rengi 300 GSM oversize basic tişört",
     detailImage: "/images/details/fabric-jersey-280gsm.png",
     detailAlt: "Ağır süprem pamuklu örme kumaş yakın çekim dokusu",
     description:
-      "En ağır tişört gövdemiz olan 300 GSM yıkamalı antrasit model. Pigment yıkama etkisi dikiş hatlarında hafif ton farkı oluşturur ve her parçaya sade, giyilmiş bir karakter katar.",
+      "En ağır basic tişört gövdemiz olan 300 GSM yıkamalı antrasit model. Pigment yıkama etkisi dikiş hatlarında hafif ton farkı oluşturur ve her parçaya sade, giyilmiş bir karakter katar.",
     composition: "%100 pamuk, enzim ve hafif pigment yıkamalı ağır jarse (300 GSM).",
     fitNotes:
       "Oversize kesim: geniş göğüs, uzun kol ağzı ve rahat omuz düşüşü. Tam bol görünüm için kendi bedeninizi seçin.",
     careInstructions: STANDARD_CARE_KNIT,
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
+
+  // --- BASKILI TIŞÖRT (6) ---
+  {
+    slug: "silentium-290-tisort",
+    sku: "KORA-GT-290-SIL",
+    name: "SILENTIUM 290 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "SILENTIUM · MMXXVII",
+    price: 1490,
+    gsmValue: 290,
+    gsmLabel: "290 GSM",
+    fabricLabel: "Emprime Baskılı Süprem",
+    fit: "Oversize",
+    color: "lacivert",
+    colorLabel: "Gece Lacivert",
+    featured: true,
+    featuredOrder: 1,
+    releaseOrder: 25,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 3, S: 5, M: 8, L: 6, XL: 3 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "silentium-290-tisort"),
+    image: "/images/products/silentium-290-tisort.png",
+    imageAlt: "Gece Lacivert rengi 290 GSM SILENTIUM Latince serif baskılı tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "290 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Sessizlik ve yalın biçim üzerine kurulu SILENTIUM serisi. Gece Lacivert 290 GSM ağır süprem gövde üzerinde göğüs ortasında ince çizgili kemik tonlu Latince serif tipografi taşır.",
+    composition: "%100 pamuk, sık örülmüş mat süprem jarse (290 GSM), nefes alan su bazlı emprime baskı.",
+    fitNotes:
+      "Oversize kesim: düşük omuzlu ve ferah hacimlidir. Tam oturmuş bir siluet için bir beden küçük seçilebilir.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "fatum-290-tisort",
+    sku: "KORA-GT-290-FAT",
+    name: "FATUM 290 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "FATUM — FORMA PERMANET",
+    price: 1490,
+    gsmValue: 290,
+    gsmLabel: "290 GSM",
+    fabricLabel: "Emprime Baskılı Süprem",
+    fit: "Boxy",
+    color: "bordo",
+    colorLabel: "Mürdüm Bordo",
+    featured: false,
+    featuredOrder: 9,
+    releaseOrder: 24,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 4, M: 7, L: 5, XL: 2 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "fatum-290-tisort"),
+    image: "/images/products/fatum-290-tisort.png",
+    imageAlt: "Mürdüm Bordo rengi 290 GSM FATUM Latince tipografi baskılı tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "290 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Mürdüm Bordo tonunda 290 GSM boxy tişört. Göğüs ortasında yer alan klasik serif FATUM başlığı ve 'FORMA PERMANET' italik alt notuyla zamansız bir tipografik denge sunar.",
+    composition: "%100 pamuk, ağır süprem jarse (290 GSM), yumuşak dokulu su bazlı baskı.",
+    fitNotes:
+      "Boxy kesim: geniş omuz ve kalça üstü dengeli gövde boyu.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "forma-280-tisort",
+    sku: "KORA-GT-280-FRM",
+    name: "FORMA 280 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "FORMA / 01",
+    price: 1390,
+    gsmValue: 280,
+    gsmLabel: "280 GSM",
+    fabricLabel: "Emprime Baskılı Süprem",
+    fit: "Boxy",
+    color: "kemik",
+    colorLabel: "Kemik",
+    featured: false,
+    featuredOrder: 10,
+    releaseOrder: 23,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 4, S: 6, M: 8, L: 5, XL: 3 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "forma-280-tisort"),
+    image: "/images/products/forma-280-tisort.png",
+    imageAlt: "Kemik rengi 280 GSM FORMA geometrik çizgi desenli tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "280 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Kemik beyazı 280 GSM boxy gövde üzerinde koyu mürekkep tonuyla işlenmiş mimari çift kare ve kesişen eksen motifi. Sade geometrisiyle ceket içi ve tekil giyime uyum sağlar.",
+    composition: "%100 pamuk, mat yüzeyli ağır süprem jarse (280 GSM), su bazlı emprime baskı.",
+    fitNotes:
+      "Boxy kesim: omuzda geniş, boyda dengelidir.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "tempo-290-tisort",
+    sku: "KORA-GT-290-TMP",
+    name: "TEMPO 290 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "TEMPO LENTO",
+    price: 1490,
+    gsmValue: 290,
+    gsmLabel: "290 GSM",
+    fabricLabel: "Emprime Baskılı Süprem",
+    fit: "Relaxed",
+    color: "adacayi",
+    colorLabel: "Adaçayı",
+    featured: false,
+    featuredOrder: 14,
+    releaseOrder: 22,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 3, S: 5, M: 6, L: 4, XL: 2 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "tempo-290-tisort"),
+    image: "/images/products/tempo-290-tisort.png",
+    imageAlt: "Adaçayı yeşili 290 GSM TEMPO LENTO italik baskılı tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "290 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Yavaş tempo ve özenli üretim vurgusu. Adaçayı yeşili mat gövde üzerinde krem tonlu italik serif 'TEMPO LENTO' başlığı ve 'MILANO — İSTANBUL · 290' alt satırı yer alır.",
+    composition: "%100 pamuk, ön yıkamalı ağır süprem jarse (290 GSM), nefes alan emprime baskı.",
+    fitNotes:
+      "Relaxed kesim: omuzdan düz iner, günlük hareket alanı sunar.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "kobo-300-tisort",
+    sku: "KORA-GT-300-KOB",
+    name: "KŌBŌ 300 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "工房 · KŌBŌ / İST",
+    price: 1590,
+    gsmValue: 300,
+    gsmLabel: "300 GSM",
+    fabricLabel: "Yıkamalı Baskılı Jarse",
+    fit: "Oversize",
+    color: "tas-mavi",
+    colorLabel: "Puslu Mavi",
+    featured: false,
+    featuredOrder: 15,
+    releaseOrder: 21,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 5, M: 7, L: 5, XL: 3 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "kobo-300-tisort"),
+    image: "/images/products/kobo-300-tisort.png",
+    imageAlt: "Puslu Mavi rengi 300 GSM KŌBŌ Japonca atölye damgalı tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "300 GSM yıkamalı ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Atölye anlamına gelen '工房 (KŌBŌ)' dikey mührünü taşıyan 300 GSM yıkamalı Puslu Mavi tişört. En kalın süprem gövdemiz üzerinde sakin ve geometrik bir Japon stüdyo referansı.",
+    composition: "%100 pamuk, enzim yıkamalı ağır jarse (300 GSM), su bazlı emprime baskı.",
+    fitNotes:
+      "Oversize kesim: geniş göğüs ve uzun kol boyuyla tok duruş.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "aether-280-tisort",
+    sku: "KORA-GT-280-AET",
+    name: "AETHER 280 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "AETHER",
+    price: 1390,
+    gsmValue: 280,
+    gsmLabel: "280 GSM",
+    fabricLabel: "Emprime Baskılı Süprem",
+    fit: "Relaxed",
+    color: "siyah",
+    colorLabel: "Yıkamalı Siyah",
+    featured: false,
+    featuredOrder: 16,
+    releaseOrder: 20,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 3, S: 5, M: 8, L: 6, XL: 2 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "aether-280-tisort"),
+    image: "/images/products/aether-280-tisort.png",
+    imageAlt: "Yıkamalı Siyah 280 GSM AETHER meridyen çizimli tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "280 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Yıkamalı Siyah 280 GSM süprem gövde üzerinde ince meridyen pusula halkası ve klasik serif 'AETHER' yazısı. Koyu nötr kombinlerde abartısız bir odak noktası kurar.",
+    composition: "%100 pamuk, sık örülmüş mat süprem jarse (280 GSM), nefes alan su bazlı baskı.",
+    fitNotes:
+      "Relaxed kesim: standart günlük bedeninizi seçebilirsiniz.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+
+  // --- HOODIE (6: 4 Basic + 2 Graphic) ---
   {
     slug: "tas-460-oversize-hoodie",
     sku: "KORA-HD-460-TAS",
     name: "Sıcak Taş 460 Oversize Hoodie",
     category: "hoodie",
+    series: "basic",
     price: 2690,
     gsmValue: 460,
     gsmLabel: "460 GSM",
@@ -374,7 +651,7 @@ export const PRODUCTS: readonly Product[] = [
     color: "tas",
     colorLabel: "Sıcak Taş",
     featured: false,
-    featuredOrder: 11,
+    featuredOrder: 18,
     releaseOrder: 6,
     sizes: APPAREL_SIZES,
     stock: { XS: 2, S: 4, M: 6, L: 5, XL: 1 },
@@ -396,6 +673,7 @@ export const PRODUCTS: readonly Product[] = [
     sku: "KORA-HD-480-KMK",
     name: "Kemik 480 Ağır Hoodie",
     category: "hoodie",
+    series: "basic",
     price: 2890,
     gsmValue: 480,
     gsmLabel: "480 GSM",
@@ -403,8 +681,8 @@ export const PRODUCTS: readonly Product[] = [
     fit: "Oversize",
     color: "kemik",
     colorLabel: "Kemik",
-    featured: true,
-    featuredOrder: 2,
+    featured: false,
+    featuredOrder: 17,
     releaseOrder: 9,
     sizes: APPAREL_SIZES,
     stock: { XS: 3, S: 5, M: 7, L: 4, XL: 2 },
@@ -426,6 +704,7 @@ export const PRODUCTS: readonly Product[] = [
     sku: "KORA-HD-480-HAK",
     name: "Haki 480 Boxy Hoodie",
     category: "hoodie",
+    series: "basic",
     price: 2990,
     gsmValue: 480,
     gsmLabel: "480 GSM",
@@ -434,7 +713,7 @@ export const PRODUCTS: readonly Product[] = [
     color: "haki",
     colorLabel: "Haki",
     featured: false,
-    featuredOrder: 12,
+    featuredOrder: 19,
     releaseOrder: 7,
     sizes: APPAREL_SIZES,
     stock: { XS: 1, S: 3, M: 5, L: 0, XL: 2 },
@@ -456,6 +735,7 @@ export const PRODUCTS: readonly Product[] = [
     sku: "KORA-HD-520-SYH",
     name: "Yıkamalı Siyah 520 Hoodie",
     category: "hoodie",
+    series: "basic",
     price: 3290,
     gsmValue: 520,
     gsmLabel: "520 GSM",
@@ -464,7 +744,7 @@ export const PRODUCTS: readonly Product[] = [
     color: "siyah",
     colorLabel: "Yıkamalı Siyah",
     featured: true,
-    featuredOrder: 3,
+    featuredOrder: 6,
     releaseOrder: 13,
     sizes: APPAREL_SIZES,
     stock: { XS: 0, S: 2, M: 5, L: 4, XL: 2 },
@@ -482,10 +762,79 @@ export const PRODUCTS: readonly Product[] = [
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
   {
+    slug: "noctis-500-sirt-baskili-hoodie",
+    sku: "KORA-HD-500-NOC",
+    name: "NOCTIS 500 Sırt Baskılı Hoodie",
+    category: "hoodie",
+    series: "graphic",
+    printTitle: "NOCTIS · IN SILENTIO FORMA",
+    price: 3490,
+    gsmValue: 500,
+    gsmLabel: "500 GSM",
+    fabricLabel: "Ağır Üç İplik Terry",
+    fit: "Oversize",
+    color: "lacivert",
+    colorLabel: "Gece Lacivert",
+    featured: true,
+    featuredOrder: 2,
+    releaseOrder: 26,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 4, M: 6, L: 5, XL: 2 },
+    siblingSlugs: HOODIE_SIBLINGS.filter((s) => s !== "noctis-500-sirt-baskili-hoodie"),
+    image: "/images/products/noctis-500-sirt-baskili-hoodie.png",
+    imageAlt: "Gece Lacivert 500 GSM NOCTIS sırt baskılı oversize hoodie ön görünümü",
+    backImage: "/images/products/noctis-500-sirt-baskili-hoodie-back.png",
+    backAlt: "Gece Lacivert 500 GSM NOCTIS hoodie meridyen çizimli sırt baskısı",
+    detailImage: "/images/details/fabric-terry-480gsm.png",
+    detailAlt: "500 GSM ağır üç iplik French Terry kumaş yakın çekim dokusu",
+    description:
+      "Gece Lacivert 500 GSM ağır Terry hoodie. Ön göğüste sade 'NOCTIS · 500' damgası; sırtta ise eş merkezli meridyen çizgileri ve 'IN SILENTIO FORMA · MMXXVII' editoryal baskısı yer alır.",
+    composition: "%100 pamuk, ağır şardonsuz üç iplik French Terry (500 GSM), su bazlı emprime baskı.",
+    fitNotes:
+      "Oversize kesim: çift katlı tok kapüşon ve geniş omuz hacmi.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "umbra-480-hoodie",
+    sku: "KORA-HD-480-UMB",
+    name: "UMBRA 480 Hoodie",
+    category: "hoodie",
+    series: "graphic",
+    printTitle: "UMBRA · IN FORMA",
+    price: 3190,
+    gsmValue: 480,
+    gsmLabel: "480 GSM",
+    fabricLabel: "Üç İplik French Terry",
+    fit: "Oversize",
+    color: "bordo",
+    colorLabel: "Mürdüm Bordo",
+    featured: false,
+    featuredOrder: 20,
+    releaseOrder: 27,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 4, M: 5, L: 4, XL: 2 },
+    siblingSlugs: HOODIE_SIBLINGS.filter((s) => s !== "umbra-480-hoodie"),
+    image: "/images/products/umbra-480-hoodie.png",
+    imageAlt: "Mürdüm Bordo rengi 480 GSM UMBRA Latince serif baskılı hoodie",
+    detailImage: "/images/details/fabric-terry-480gsm.png",
+    detailAlt: "480 GSM üç iplik French Terry kumaş yakın çekim dokusu",
+    description:
+      "Derin Mürdüm Bordo tonunda 480 GSM French Terry hoodie. Göğüs ortasındaki kemik renkli 'UMBRA' serif başlığı ve ince yatay çizgisiyle sade ama belirgin bir karakter taşır.",
+    composition: "%100 pamuk, yoğun dokulu şardonsuz French Terry (480 GSM), yumuşak emprime baskı.",
+    fitNotes:
+      "Oversize kesim: günlük bedeninizi seçtiğinizde rahat dökümlü durur.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+
+  // --- SWEATSHIRT (3: 2 Basic + 1 Graphic) ---
+  {
     slug: "kemik-460-crewneck",
     sku: "KORA-SW-460-KMK",
     name: "Kemik 460 Boxy Crewneck",
     category: "sweatshirt",
+    series: "basic",
     price: 2390,
     gsmValue: 460,
     gsmLabel: "460 GSM",
@@ -493,8 +842,8 @@ export const PRODUCTS: readonly Product[] = [
     fit: "Boxy",
     color: "kemik",
     colorLabel: "Kemik",
-    featured: true,
-    featuredOrder: 5,
+    featured: false,
+    featuredOrder: 21,
     releaseOrder: 5,
     sizes: APPAREL_SIZES,
     stock: { XS: 3, S: 5, M: 6, L: 4, XL: 1 },
@@ -516,6 +865,7 @@ export const PRODUCTS: readonly Product[] = [
     sku: "KORA-SW-480-ANT",
     name: "Antrasit 480 Crewneck",
     category: "sweatshirt",
+    series: "basic",
     price: 2590,
     gsmValue: 480,
     gsmLabel: "480 GSM",
@@ -524,7 +874,7 @@ export const PRODUCTS: readonly Product[] = [
     color: "antrasit",
     colorLabel: "Antrasit",
     featured: false,
-    featuredOrder: 13,
+    featuredOrder: 22,
     releaseOrder: 4,
     sizes: APPAREL_SIZES,
     stock: { XS: 2, S: 4, M: 5, L: 3, XL: 0 },
@@ -542,10 +892,45 @@ export const PRODUCTS: readonly Product[] = [
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
   {
+    slug: "solis-480-crewneck",
+    sku: "KORA-SW-480-SOL",
+    name: "SOLIS 480 Crewneck",
+    category: "sweatshirt",
+    series: "graphic",
+    printTitle: "SOLIS · 480",
+    price: 2790,
+    gsmValue: 480,
+    gsmLabel: "480 GSM",
+    fabricLabel: "Baskılı French Terry",
+    fit: "Boxy",
+    color: "adacayi",
+    colorLabel: "Adaçayı",
+    featured: true,
+    featuredOrder: 7,
+    releaseOrder: 28,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 3, S: 5, M: 7, L: 5, XL: 2 },
+    siblingSlugs: CREWNECK_SIBLINGS.filter((s) => s !== "solis-480-crewneck"),
+    image: "/images/products/solis-480-crewneck.png",
+    imageAlt: "Adaçayı yeşili 480 GSM SOLIS güneş yayı baskılı crewneck sweatshirt",
+    detailImage: "/images/details/fabric-terry-480gsm.png",
+    detailAlt: "480 GSM üç iplik French Terry kumaş yakın çekim dokusu",
+    description:
+      "Adaçayı yeşili 480 GSM cepsiz crewneck sweatshirt. Göğüs ortasında ufuk çizgisi, güneş yayı ve 'SOLIS · 480' krem serif işaretiyle dingin bir günlük katman.",
+    composition: "%100 pamuk, şardonsuz üç iplik French Terry (480 GSM), nefes alan emprime baskı.",
+    fitNotes:
+      "Boxy kesim: yüksek yaka ribanası ve geniş omuz düşüşü.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+
+  // --- ZIP HOODIE (2) ---
+  {
     slug: "tas-480-zip-hoodie",
     sku: "KORA-ZH-480-TAS",
     name: "Sıcak Taş 480 Fermuarlı Hoodie",
     category: "zip-hoodie",
+    series: "basic",
     price: 2990,
     gsmValue: 480,
     gsmLabel: "480 GSM",
@@ -554,7 +939,7 @@ export const PRODUCTS: readonly Product[] = [
     color: "tas",
     colorLabel: "Sıcak Taş",
     featured: false,
-    featuredOrder: 14,
+    featuredOrder: 23,
     releaseOrder: 8,
     sizes: APPAREL_SIZES,
     stock: { XS: 2, S: 4, M: 4, L: 3, XL: 1 },
@@ -581,6 +966,7 @@ export const PRODUCTS: readonly Product[] = [
     sku: "KORA-ZH-500-SYH",
     name: "Yıkamalı Siyah 500 Zip Hoodie",
     category: "zip-hoodie",
+    series: "basic",
     price: 3190,
     gsmValue: 500,
     gsmLabel: "500 GSM",
@@ -589,7 +975,7 @@ export const PRODUCTS: readonly Product[] = [
     color: "siyah",
     colorLabel: "Yıkamalı Siyah",
     featured: true,
-    featuredOrder: 6,
+    featuredOrder: 8,
     releaseOrder: 3,
     sizes: APPAREL_SIZES,
     stock: { XS: 1, S: 3, M: 6, L: 4, XL: 2 },
@@ -611,63 +997,136 @@ export const PRODUCTS: readonly Product[] = [
     ],
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
+
+  // --- CEKET (2) ---
   {
-    slug: "washed-twill-6-panel-cap",
-    sku: "KORA-AK-285-ANT",
-    name: "Washed Twill 6-Panel Cap",
-    category: "aksesuar",
-    price: 790,
-    gsmValue: 285,
-    gsmLabel: "10 oz Twill",
-    fabricLabel: "Yıkamalı Pamuk Twill",
-    fit: "Tek Beden",
-    color: "antrasit",
-    colorLabel: "Antrasit",
+    slug: "vectis-twill-is-ceketi",
+    sku: "KORA-JK-420-VEC",
+    name: "VECTIS Twill İş Ceketi",
+    category: "ceket",
+    series: "basic",
+    price: 4690,
+    gsmValue: 420,
+    gsmLabel: "420 GSM",
+    fabricLabel: "Ağır Pamuk Twill",
+    fit: "Boxy",
+    color: "lacivert",
+    colorLabel: "Gece Lacivert",
     featured: true,
-    featuredOrder: 7,
-    releaseOrder: 2,
-    sizes: ["Tek Beden"],
-    stock: { "Tek Beden": 8 },
-    siblingSlugs: [],
-    image: "/images/products/washed-twill-6-panel-cap.png",
-    imageAlt: "Yıkamalı antrasit 10 oz twill 6 panelli şapka",
+    featuredOrder: 4,
+    releaseOrder: 29,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 4, M: 5, L: 4, XL: 2 },
+    siblingSlugs: JACKET_SIBLINGS.filter((s) => s !== "vectis-twill-is-ceketi"),
+    image: "/images/products/vectis-twill-is-ceketi.png",
+    imageAlt: "Gece Lacivert 420 GSM VECTIS boxy twill iş ceketi",
     detailImage: "/images/details/fabric-canvas-16oz.png",
-    detailAlt: "Ağır dokuma pamuklu yüzey dokusu makro görünümü",
-    detailCaption: "Ağır dokuma pamuklu yüzey dokusu (temsili makro doku)",
+    detailAlt: "Ağır dokuma pamuklu twill yüzey makro dokusu",
+    detailCaption: "Ağır dokuma pamuklu twill yüzey dokusu (temsili makro doku)",
     description:
-      "Yıkamalı ağır pamuklu twill kumaştan 6 panelli günlük şapka. Düşük profilli, sertleştirilmemiş tepe yapısı ve metal tokalı arka ayarıyla başa doğal biçimde oturur.",
-    composition: "%100 pamuk, 10 oz (~285 GSM) yıkamalı ağır twill dokuma.",
-    fitNotes: "Tek beden: metal arka toka ile 55–61 cm aralığında ayarlanabilir.",
-    careInstructions: STANDARD_CARE_ACCESSORY,
+      "Gece Lacivert 420 GSM ağır pamuk twill kumaştan üretilen boxy iş ceketi. Mat tonal düğmeler, geniş göğüs kapaklı cepleri ve hoodie üzerine rahatça oturan kesimiyle geçiş mevsimlerinin temel dış katmanı.",
+    composition: "%100 pamuk, sık dokunmuş mat ağır twill (420 GSM).",
+    fitNotes:
+      "Boxy kesim: içine kalın hoodie giyebilecek geniş omuz ve kol evi.",
+    careInstructions: STANDARD_CARE_WOVEN,
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
   {
-    slug: "heavy-16oz-canvas-studio-tote",
-    sku: "KORA-AK-540-KMK",
-    name: "Heavy 16oz Canvas Studio Tote",
-    category: "aksesuar",
-    price: 990,
-    gsmValue: 540,
-    gsmLabel: "16 oz Kanvas",
-    fabricLabel: "Ağır Duck Kanvas",
-    fit: "Tek Beden",
-    color: "kemik",
-    colorLabel: "Kemik",
-    featured: true,
-    featuredOrder: 8,
-    releaseOrder: 1,
-    sizes: ["Tek Beden"],
-    stock: { "Tek Beden": 6 },
-    siblingSlugs: [],
-    image: "/images/products/heavy-16oz-canvas-studio-tote.png",
-    imageAlt: "Kemik rengi 16 oz ağır kanvas stüdyo çanta",
+    slug: "nimbus-teknik-ruzgarlik",
+    sku: "KORA-JK-340-NMB",
+    name: "NIMBUS Teknik Rüzgârlık",
+    category: "ceket",
+    series: "basic",
+    price: 4290,
+    gsmValue: 340,
+    gsmLabel: "340 GSM",
+    fabricLabel: "Mat Teknik Kabuk",
+    fit: "Oversize",
+    color: "adacayi",
+    colorLabel: "Adaçayı",
+    featured: false,
+    featuredOrder: 24,
+    releaseOrder: 30,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 3, M: 6, L: 4, XL: 2 },
+    siblingSlugs: JACKET_SIBLINGS.filter((s) => s !== "nimbus-teknik-ruzgarlik"),
+    image: "/images/products/nimbus-teknik-ruzgarlik.png",
+    imageAlt: "Adaçayı yeşili NIMBUS kapüşonlu mat teknik rüzgârlık",
     detailImage: "/images/details/fabric-canvas-16oz.png",
-    detailAlt: "16 oz ağır dokuma pamuklu duck kanvas yakın çekim dokusu",
+    detailAlt: "Sık dokuma mat dış yüzey dokusu makro görünümü",
+    detailCaption: "Mat sık dokuma teknik kabuk dokusu (temsili makro doku)",
     description:
-      "16 oz ağır dokuma ham tonlu pamuk kanvastan günlük stüdyo çanta. Geniş körüklü tabanı, güçlendirilmiş omuz askıları ve iç bölmesiyle dizüstü bilgisayar ve günlük eşyaları formunu kaybetmeden taşır.",
-    composition: "%100 pamuk, 16 oz (~540 GSM) ağır dokuma duck kanvas.",
-    fitNotes: "Tek beden: omuzda ve elde taşımaya uygun uzun güçlendirilmiş sap.",
-    careInstructions: STANDARD_CARE_ACCESSORY,
+      "Adaçayı tonunda rüzgâra dayanıklı, mat dokulu kapüşonlu teknik ceket. Gizli fermuar patı, yüksek yaka koruması ve hafif gövdesiyle şehir yağışlarına ve katmanlamaya hazır.",
+    composition: "%68 pamuk, %32 geri dönüştürülmüş naylon; mat su itici yüzey (340 GSM eşdeğer yapı).",
+    fitNotes:
+      "Oversize kesim: rahat katmanlama için geniş kesim, etek ucunda ayarlanabilir büzgü.",
+    careInstructions: STANDARD_CARE_WOVEN,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+
+  // --- PANTOLON (2 — Kot değil, dokuma kumaş pantolon) ---
+  {
+    slug: "rectus-straight-pileli-pantolon",
+    sku: "KORA-PN-340-REC",
+    name: "RECTUS Straight Pileli Pantolon",
+    category: "pantolon",
+    series: "basic",
+    price: 3190,
+    gsmValue: 340,
+    gsmLabel: "340 GSM",
+    fabricLabel: "Dokuma Yün-Pamuk",
+    fit: "Straight",
+    color: "antrasit",
+    colorLabel: "Antrasit",
+    featured: true,
+    featuredOrder: 5,
+    releaseOrder: 31,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 4, M: 6, L: 5, XL: 2 },
+    siblingSlugs: TROUSER_SIBLINGS.filter((s) => s !== "rectus-straight-pileli-pantolon"),
+    image: "/images/products/rectus-straight-pileli-pantolon.png",
+    imageAlt: "Antrasit rengi RECTUS straight pileli dokuma kumaş pantolon",
+    detailImage: "/images/details/fabric-canvas-16oz.png",
+    detailAlt: "Sık dokuma kumaş pantolon yüzeyi makro dokusu",
+    detailCaption: "Sık dokuma gabardin-kumaş yüzey dokusu (temsili makro doku)",
+    description:
+      "Kot olmayan, dökümlü dokuma kumaştan düz (straight) paça pantolon. Ön çift pile detayı, ütülü orta çizgisi ve boxy hoodie/tişörtlerle kurduğu dengeli oranla günlük şık bir siluet sunar.",
+    composition: "%65 pamuk, %30 viskon, %5 yün karışımlı ağır dokuma kumaş (340 GSM).",
+    fitNotes:
+      "Straight kesim: kalçadan paçaya düz iner, ayakkabı üzerinde temiz kırılma yapar.",
+    careInstructions: STANDARD_CARE_WOVEN,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "amplum-baggy-gabardin-pantolon",
+    sku: "KORA-PN-380-AMP",
+    name: "AMPLUM Baggy Gabardin Pantolon",
+    category: "pantolon",
+    series: "basic",
+    price: 2890,
+    gsmValue: 380,
+    gsmLabel: "380 GSM",
+    fabricLabel: "Ağır Pamuk Gabardin",
+    fit: "Baggy",
+    color: "tas",
+    colorLabel: "Sıcak Taş",
+    featured: false,
+    featuredOrder: 25,
+    releaseOrder: 32,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 2, S: 5, M: 7, L: 4, XL: 3 },
+    siblingSlugs: TROUSER_SIBLINGS.filter((s) => s !== "amplum-baggy-gabardin-pantolon"),
+    image: "/images/products/amplum-baggy-gabardin-pantolon.png",
+    imageAlt: "Sıcak Taş rengi AMPLUM geniş baggy gabardin kumaş pantolon",
+    detailImage: "/images/details/fabric-canvas-16oz.png",
+    detailAlt: "Ağır dokuma pamuklu gabardin makro dokusu",
+    detailCaption: "Ağır dokuma pamuklu gabardin yüzey dokusu (temsili makro doku)",
+    description:
+      "Sıcak Taş tonunda 380 GSM tok pamuk gabardin kumaştan geniş (baggy) kesim pantolon. Kot sertliği olmadan kendi ağırlığıyla dökülen rahat paça mimarisi.",
+    composition: "%100 pamuk, sık dokunmuş mat ağır gabardin (380 GSM).",
+    fitNotes:
+      "Baggy kesim: belden paçaya geniş ve rahat hacim. Daha dar bir oturuş için bir beden küçük düşünebilirsiniz.",
+    careInstructions: STANDARD_CARE_WOVEN,
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
 ];
@@ -705,11 +1164,13 @@ export function getSiblingProducts(product: Product): Product[] {
 }
 
 const RELATED_CATEGORY_PRIORITY: Record<CategorySlug, readonly CategorySlug[]> = {
-  "t-shirt": ["hoodie", "sweatshirt", "zip-hoodie", "aksesuar"],
-  hoodie: ["t-shirt", "aksesuar", "zip-hoodie", "sweatshirt"],
-  sweatshirt: ["t-shirt", "aksesuar", "hoodie", "zip-hoodie"],
-  "zip-hoodie": ["t-shirt", "aksesuar", "hoodie", "sweatshirt"],
-  aksesuar: ["hoodie", "t-shirt", "sweatshirt", "zip-hoodie"],
+  tisort: ["pantolon", "ceket", "hoodie", "basic-tisort"],
+  "basic-tisort": ["ceket", "pantolon", "hoodie", "zip-hoodie"],
+  hoodie: ["pantolon", "ceket", "tisort", "basic-tisort"],
+  sweatshirt: ["pantolon", "ceket", "basic-tisort", "tisort"],
+  "zip-hoodie": ["basic-tisort", "pantolon", "ceket", "tisort"],
+  ceket: ["pantolon", "basic-tisort", "tisort", "hoodie"],
+  pantolon: ["ceket", "tisort", "hoodie", "sweatshirt"],
 };
 
 function compareByFeaturedPriority(a: Product, b: Product): number {
@@ -740,7 +1201,7 @@ export function getRelatedProducts(product: Product, count = 4): Product[] {
     addCandidate(candidate);
   }
 
-  // 2. Cross-category outfit pairings (one best pick per paired category first, then rest).
+  // 2. Cross-category outfit pairings.
   const pairingOrder = RELATED_CATEGORY_PRIORITY[product.category];
   for (const category of pairingOrder) {
     const match = PRODUCTS.filter(

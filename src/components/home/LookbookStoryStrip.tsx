@@ -66,7 +66,7 @@ export function LookbookStoryStrip() {
         <div className="flex flex-col gap-4 border-b border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
-              03 / Lookbook
+              04 / Lookbook
             </p>
             <h2
               id="lookbook-story-heading"

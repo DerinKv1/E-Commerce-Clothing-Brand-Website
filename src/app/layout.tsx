@@ -44,7 +44,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const DEFAULT_TITLE = "KORA — Ağır Gramajlı Günlük Formlar";
 const DEFAULT_DESCRIPTION =
-  "İstanbul doğumlu minimal ağır gramajlı günlük giyim. 280–300 GSM tişörtler, 460–520 GSM hoodie ve sweatshirtler, 16 oz kanvas aksesuarlar.";
+  "İstanbul doğumlu minimal ağır gramajlı günlük giyim. 280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler, twill ceketler ve dokuma kumaş pantolonlar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

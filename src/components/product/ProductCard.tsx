@@ -66,9 +66,16 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           />
         </Link>
 
-        <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-[2px] border border-hairline bg-canvas/95 px-2 py-0.5 font-mono text-[0.6875rem] font-medium tracking-wide text-ink tabular-nums">
-          {product.gsmLabel}
-        </span>
+        <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+          <span className="rounded-[2px] border border-hairline bg-canvas/95 px-2 py-0.5 font-mono text-[0.6875rem] font-medium tracking-wide text-ink tabular-nums">
+            {product.gsmLabel}
+          </span>
+          {product.series === "graphic" ? (
+            <span className="rounded-[2px] border border-ink bg-ink/90 px-2 py-0.5 font-mono text-[0.6875rem] font-medium tracking-wide text-elevated">
+              Baskılı
+            </span>
+          ) : null}
+        </div>
 
         <button
           type="button"

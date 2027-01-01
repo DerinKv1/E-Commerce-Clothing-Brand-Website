@@ -8,14 +8,14 @@ import { buildOpenGraph } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Mağaza",
   description:
-    "KORA ağır gramajlı koleksiyonu: 280–300 GSM tişörtler, 460–520 GSM hoodie ve sweatshirtler, 10–16 oz kanvas aksesuarlar.",
+    "KORA ağır gramajlı koleksiyonu: 280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler, twill ceketler ve dokuma kumaş pantolonlar.",
   alternates: {
     canonical: "/magaza",
   },
   openGraph: buildOpenGraph({
     title: "Mağaza — KORA",
     description:
-      "Kategori, beden, renk ve kalıba göre filtreleyin; 14 parçalık KORA ağır gramajlı günlük giyim koleksiyonunu inceleyin.",
+      "Kategori, seri, beden, renk ve kalıba göre filtreleyin; 25 parçalık KORA ağır gramajlı günlük giyim koleksiyonunu inceleyin.",
   }),
 };
 
@@ -32,8 +32,8 @@ function CatalogFallback() {
               Mağaza
             </h1>
             <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-ink-secondary">
-              280–300 GSM tişörtler, 460–520 GSM hoodie ve sweatshirtler, 10–16
-              oz kanvas aksesuarlar.
+              280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve
+              sweatshirtler, twill ceketler ve dokuma kumaş pantolonlar.
             </p>
           </div>
           <p className="font-mono text-xs text-ink-secondary tabular-nums">

@@ -20,13 +20,13 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
     title: "Beton & Kemik",
     subtitle: "Monokrom açık ton katmanlar",
     description:
-      "Kemik tonlu 280 GSM boxy tişört üzerine 480 GSM ağır hoodie ve 16 oz kanvas stüdyo çanta. Kireçtaşı ve ham beton yüzeylerle uyumlu sade bir günlük kurgu.",
+      "Kemik tonlu 280 GSM boxy basic tişört üzerine 480 GSM ağır hoodie ve Sıcak Taş 380 GSM baggy gabardin pantolon. Kireçtaşı ve ham beton yüzeylerle uyumlu sade bir günlük kurgu.",
     image: "/images/lookbook/look-01-beton-kemik.png",
-    alt: "Look 01: Kemik tişört, kemik ağır hoodie ve 16 oz kanvas çanta kombini",
+    alt: "Look 01: Kemik tişört, kemik ağır hoodie ve sıcak taş baggy gabardin pantolon kombini",
     productSlugs: [
       "kemik-280-boxy-tee",
       "kemik-480-oversize-hoodie",
-      "heavy-16oz-canvas-studio-tote",
+      "amplum-baggy-gabardin-pantolon",
     ],
   },
   {
@@ -36,13 +36,13 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
     title: "Yıkamalı Antrasit",
     subtitle: "Koyu nötr yüzeyler, yumuşak yıkama",
     description:
-      "300 GSM yıkamalı antrasit tişört, 480 GSM crewneck sweatshirt ve 10 oz twill şapka. Mat pigment tonların bir arada kurduğu dengeli şehir silueti.",
+      "300 GSM yıkamalı antrasit tişört, 480 GSM crewneck sweatshirt ve RECTUS straight pileli kumaş pantolon. Mat koyu tonların bir arada kurduğu dengeli şehir silueti.",
     image: "/images/lookbook/look-02-yikamali-antrasit.png",
-    alt: "Look 02: Yıkamalı antrasit tişört, antrasit crewneck ve 6 panelli şapka kombini",
+    alt: "Look 02: Yıkamalı antrasit tişört, antrasit crewneck ve straight pileli pantolon kombini",
     productSlugs: [
       "antrasit-300-yikamali-tee",
       "antrasit-480-crewneck",
-      "washed-twill-6-panel-cap",
+      "rectus-straight-pileli-pantolon",
     ],
   },
   {
@@ -50,15 +50,15 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
     slug: "look-03-studyo-katmanlari",
     number: "03",
     title: "Stüdyo Katmanları",
-    subtitle: "Toprak ve sıcak taş geçişi",
+    subtitle: "Toprak, taş ve lacivert geçişi",
     description:
-      "290 GSM toprak rahat kesim tişört üzerine açık kullanılan 480 GSM sıcak taş fermuarlı hoodie ve günlük stüdyo çanta. Hareket alanı geniş katmanlama örneği.",
+      "290 GSM toprak rahat kesim tişört üzerine açık kullanılan 480 GSM sıcak taş fermuarlı hoodie ve VECTIS Gece Lacivert twill iş ceketi. Hareket alanı geniş katmanlama örneği.",
     image: "/images/lookbook/look-03-studyo-katmanlari.png",
-    alt: "Look 03: Toprak tişört, sıcak taş fermuarlı hoodie ve 16 oz kanvas çanta kombini",
+    alt: "Look 03: Toprak tişört, sıcak taş fermuarlı hoodie ve lacivert twill iş ceketi kombini",
     productSlugs: [
       "toprak-290-relaxed-tee",
       "tas-480-zip-hoodie",
-      "heavy-16oz-canvas-studio-tote",
+      "vectis-twill-is-ceketi",
     ],
   },
 ];
@@ -74,13 +74,23 @@ export function getProductGallery(product: Product): ProductGalleryImage[] {
       alt: product.imageAlt,
       kind: "product",
     },
-    {
-      src: product.detailImage,
-      alt: product.detailAlt,
-      kind: "detail",
-      ...(product.detailCaption ? { caption: product.detailCaption } : {}),
-    },
   ];
+
+  if (product.backImage) {
+    slides.push({
+      src: product.backImage,
+      alt: product.backAlt ?? `${product.name} sırt görünümü`,
+      kind: "product",
+      caption: "Sırt Baskı Detayı",
+    });
+  }
+
+  slides.push({
+    src: product.detailImage,
+    alt: product.detailAlt,
+    kind: "detail",
+    ...(product.detailCaption ? { caption: product.detailCaption } : {}),
+  });
 
   const matchingLooks = getLookbookForProduct(product.slug);
   for (const look of matchingLooks) {

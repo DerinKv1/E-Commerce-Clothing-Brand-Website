@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { CollectionSpotlights } from "@/components/home/CollectionSpotlights";
 import { FabricLabSection } from "@/components/home/FabricLabSection";
 import { FlagshipShowcase } from "@/components/home/FlagshipShowcase";
 import { HeroHeadline } from "@/components/home/HeroHeadline";
@@ -78,9 +79,9 @@ export default function HomePage() {
             </p>
             <HeroHeadline text={BRAND_TAGLINE} />
             <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
-              280–300 GSM penye süprem tişörtler, 460–520 GSM French Terry
-              üstler ve 16 oz ham kanvas aksesuarlar. Gürültüden uzak, kalıcı
-              günlük formlar.
+              280–300 GSM baskılı ve basic penye süprem tişörtler, 460–520 GSM
+              French Terry üstler, twill ceketler ve dökümlü kumaş pantolonlar.
+              Gürültüden uzak, kalıcı günlük formlar.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
@@ -120,19 +121,22 @@ export default function HomePage() {
         </a>
       </section>
 
-      {/* Chapter 1 — Manifesto (Pinned Split on Desktop) */}
+      {/* Chapter 01 — Manifesto (Pinned Split on Desktop) */}
       <ManifestoSection />
 
-      {/* Chapter 2 — Interactive GSM Fabric Lab (FocusLens Centerpiece) */}
+      {/* Chapter 02 — KAFT-Inspired Collection Spotlights */}
+      <CollectionSpotlights />
+
+      {/* Chapter 03 — Interactive GSM Fabric Lab (FocusLens Centerpiece) */}
       <FabricLabSection />
 
-      {/* Chapter 3 — Atmospheric Lookbook Strip (Pinned Progression on Desktop) */}
+      {/* Chapter 04 — Atmospheric Lookbook Strip (Pinned Progression on Desktop) */}
       <LookbookStoryStrip />
 
-      {/* Chapter 4 — 4 Model-Free Flagship Pieces */}
+      {/* Chapter 05 — 4 Model-Free Flagship Pieces */}
       <FlagshipShowcase />
 
-      {/* Chapter 5 — Dark Final Manifesto CTA Band + Inline Demo Newsletter */}
+      {/* Chapter 06 — Dark Final Manifesto CTA Band + Inline Demo Newsletter */}
       <section
         aria-labelledby="landing-final-cta-heading"
         className="bg-ink text-elevated"
@@ -142,7 +146,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs font-medium tracking-[0.14em] text-elevated/70 uppercase">
-                  Kapsül 01 · {BRAND_CITY}
+                  Kapsül 02 · {BRAND_CITY}
                 </p>
                 <h2
                   id="landing-final-cta-heading"
@@ -151,9 +155,9 @@ export default function HomePage() {
                   Gardıropta gürültü yok. Sadece kalıcı formlar.
                 </h2>
                 <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-elevated/75 sm:text-base">
-                  Tüm koleksiyon 14 temel parçadan oluşur. Her parça kendi
-                  gramajıyla seçildi; mağazada sadece ürünün kendisini ve
-                  dokuyu görürsünüz.
+                  Tüm koleksiyon {PRODUCTS.length} temel parçadan oluşur. Her
+                  parça kendi gramajıyla seçildi; mağazada sadece ürünün
+                  kendisini ve dokuyu görürsünüz.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">

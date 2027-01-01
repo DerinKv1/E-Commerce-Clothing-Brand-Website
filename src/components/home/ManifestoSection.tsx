@@ -12,14 +12,14 @@ const MANIFESTO_PILLARS = [
     label: "Form",
     title: "Düşük omuz, dengeli hacim.",
     body: "Her kalıp tek başına ya da katmanlı giyimde aynı dik duruşu koruyacak şekilde oranlandı. Yaka ribanaları ilk yıkamadan sonra sarkmaz; etek ucu belde toplanmaz.",
-    metric: "14 Sabit Kalıp",
+    metric: "25 Parça · 7 Kategori",
   },
   {
     index: "02",
     label: "Doku",
     title: "Kuru, mat ve ağırlığını hissettiren yüzey.",
-    body: "İnce ve parlayan sentetik karışımlar yerine yüksek gramajlı ring-spun penye süprem, üç iplik şardonsuz French Terry ve yoğun duck kanvas kullanıyoruz.",
-    metric: "280–520 GSM · 16 oz",
+    body: "İnce ve parlayan sentetik karışımlar yerine yüksek gramajlı ring-spun penye süprem, üç iplik şardonsuz French Terry, fırçalanmış twill ve gabardin kullanıyoruz.",
+    metric: "280–520 GSM · Twill & Gabardin",
   },
   {
     index: "03",

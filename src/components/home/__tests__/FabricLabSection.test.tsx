@@ -18,7 +18,7 @@ describe("FabricLabSection", () => {
     render(<FabricLabSection />);
 
     const terryTab = screen.getByRole("tab", { name: /460–520 GSM/i });
-    const canvasTab = screen.getByRole("tab", { name: /16 oz Kanvas/i });
+    const wovenTab = screen.getByRole("tab", { name: /340–420 GSM/i });
     const jerseyTab = screen.getByRole("tab", { name: /280–300 GSM/i });
 
     expect(terryTab).toHaveAttribute("aria-selected", "true");
@@ -27,9 +27,9 @@ describe("FabricLabSection", () => {
     ).toBeInTheDocument();
 
     fireEvent.keyDown(terryTab, { key: "ArrowRight" });
-    expect(canvasTab).toHaveAttribute("aria-selected", "true");
+    expect(wovenTab).toHaveAttribute("aria-selected", "true");
     expect(
-      screen.getByRole("heading", { name: /Ham Pamuklu Ağır Dokuma/i })
+      screen.getByRole("heading", { name: /Ağır Dokuma Twill & Gabardin/i })
     ).toBeInTheDocument();
 
     fireEvent.click(jerseyTab);

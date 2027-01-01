@@ -161,6 +161,16 @@ export function CatalogClient() {
       });
     }
 
+    if (filters.seri) {
+      const seriesLabel = filters.seri === "graphic" ? "Baskılı" : "Düz (Basic)";
+      chips.push({
+        key: "seri",
+        label: `Seri: ${seriesLabel}`,
+        removeLabel: `${seriesLabel} seri filtresini kaldır`,
+        patch: { seri: undefined },
+      });
+    }
+
     if (filters.beden) {
       chips.push({
         key: "beden",
@@ -217,7 +227,7 @@ export function CatalogClient() {
             <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
               {activeCategoryMeta
                 ? activeCategoryMeta.description
-                : "280–300 GSM tişörtler, 460–520 GSM hoodie ve sweatshirtler ile ağır kanvas aksesuarlar."}
+                : "280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler, twill ceketler ve kumaş pantolonlar."}
             </p>
           </div>
 
@@ -385,7 +395,7 @@ export function CatalogClient() {
               </h2>
               <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-relaxed text-ink-secondary">
                 Arama terimini değiştirebilir veya aktif filtreleri sıfırlayarak
-                tüm 14 parçalık koleksiyonu görüntüleyebilirsiniz.
+                tüm {PRODUCTS.length} parçalık koleksiyonu görüntüleyebilirsiniz.
               </p>
               <button
                 type="button"

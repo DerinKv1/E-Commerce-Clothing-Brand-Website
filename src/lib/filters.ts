@@ -9,6 +9,7 @@ import {
   type ColorToken,
   type FitType,
   type Product,
+  type ProductSeries,
   type SizeLabel,
 } from "./catalog";
 import { foldTurkish } from "./format";
@@ -27,6 +28,7 @@ export interface SortOptionMeta {
 
 export interface CatalogFilterState {
   kategori?: CategorySlug;
+  seri?: ProductSeries;
   beden?: SizeLabel;
   renk?: ColorToken;
   fit?: FitType;
@@ -45,6 +47,7 @@ export const SORT_OPTIONS: readonly SortOptionMeta[] = [
 ];
 
 const VALID_CATEGORIES = new Set<string>(CATEGORIES.map((c) => c.slug));
+const VALID_SERIES = new Set<string>(["basic", "graphic"]);
 const VALID_SIZES = new Set<string>(ALL_SIZES);
 const VALID_COLORS = new Set<string>(Object.keys(COLOR_META));
 const VALID_FITS = new Set<string>(ALL_FITS);
@@ -69,6 +72,7 @@ function readParam(input: RawSearchParams, key: string): string | undefined {
 
 export function parseCatalogFilters(input: RawSearchParams): CatalogFilterState {
   const rawCategory = readParam(input, "kategori")?.trim();
+  const rawSeries = readParam(input, "seri")?.trim();
   const rawSize = readParam(input, "beden")?.trim();
   const rawColor = readParam(input, "renk")?.trim();
   const rawFit = readParam(input, "fit")?.trim();
@@ -79,6 +83,10 @@ export function parseCatalogFilters(input: RawSearchParams): CatalogFilterState 
     kategori:
       rawCategory && VALID_CATEGORIES.has(rawCategory)
         ? (rawCategory as CategorySlug)
+        : undefined,
+    seri:
+      rawSeries && VALID_SERIES.has(rawSeries)
+        ? (rawSeries as ProductSeries)
         : undefined,
     beden:
       rawSize && VALID_SIZES.has(rawSize) ? (rawSize as SizeLabel) : undefined,
@@ -104,6 +112,7 @@ export function serializeCatalogFilters(filters: CatalogFilterState): string {
     ["kategori", filters.kategori],
     ["q", filters.q.trim() || undefined],
     ["renk", filters.renk],
+    ["seri", filters.seri],
     [
       "siralama",
       filters.siralama && filters.siralama !== DEFAULT_SORT
@@ -123,6 +132,8 @@ export function serializeCatalogFilters(filters: CatalogFilterState): string {
 
 function buildSearchHaystack(product: Product): string {
   const category = getCategoryBySlug(product.category);
+  const seriesTerms =
+    product.series === "graphic" ? "baskili grafik desen" : "duz basic sade";
   return foldTurkish(
     [
       product.name,
@@ -136,6 +147,8 @@ function buildSearchHaystack(product: Product): string {
       product.fit,
       product.fabricLabel,
       product.gsmLabel,
+      seriesTerms,
+      product.printTitle ?? "",
     ].join(" ")
   );
 }
@@ -149,6 +162,10 @@ export function filterAndSortProducts(
 
   const filtered = products.filter((product) => {
     if (filters.kategori && product.category !== filters.kategori) {
+      return false;
+    }
+
+    if (filters.seri && product.series !== filters.seri) {
       return false;
     }
 
@@ -197,6 +214,7 @@ export function filterAndSortProducts(
 export function hasActiveFilters(filters: CatalogFilterState): boolean {
   return Boolean(
     filters.kategori ||
+      filters.seri ||
       filters.beden ||
       filters.renk ||
       filters.fit ||

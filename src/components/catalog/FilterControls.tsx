@@ -8,6 +8,7 @@ import {
   PRODUCTS,
   type CategorySlug,
   type ColorToken,
+  type ProductSeries,
 } from "@/lib/catalog";
 import type { CatalogFilterState } from "@/lib/filters";
 
@@ -18,6 +19,19 @@ const CATEGORY_COUNTS: Record<CategorySlug, number> = PRODUCTS.reduce(
   },
   {} as Record<CategorySlug, number>
 );
+
+const SERIES_COUNTS: Record<ProductSeries, number> = PRODUCTS.reduce(
+  (counts, product) => {
+    counts[product.series] = (counts[product.series] ?? 0) + 1;
+    return counts;
+  },
+  { basic: 0, graphic: 0 } as Record<ProductSeries, number>
+);
+
+const SERIES_OPTIONS: ReadonlyArray<{ value: ProductSeries; label: string }> = [
+  { value: "basic", label: "Düz (Basic)" },
+  { value: "graphic", label: "Baskılı" },
+];
 
 const COLOR_TOKENS = Object.keys(COLOR_META) as ColorToken[];
 
@@ -30,6 +44,7 @@ export interface FilterControlsProps {
 export function getActiveFilterCount(filters: CatalogFilterState): number {
   let count = 0;
   if (filters.kategori) count += 1;
+  if (filters.seri) count += 1;
   if (filters.beden) count += 1;
   if (filters.renk) count += 1;
   if (filters.fit) count += 1;
@@ -90,6 +105,59 @@ export function FilterControls({
                 <span>{category.shortLabel}</span>
                 <span className="font-mono text-xs tabular-nums text-ink-secondary">
                   {CATEGORY_COUNTS[category.slug] ?? 0}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      {/* Series (Basic / Graphic) */}
+      <fieldset aria-labelledby={`${idPrefix}-series-legend`}>
+        <legend
+          id={`${idPrefix}-series-legend`}
+          className="mb-3 font-mono text-xs font-medium tracking-[0.1em] text-ink-secondary uppercase"
+        >
+          Seri
+        </legend>
+        <div className="flex flex-col border-t border-hairline">
+          <button
+            type="button"
+            aria-pressed={!filters.seri}
+            onClick={() => onChange({ seri: undefined })}
+            className={`flex min-h-11 items-center justify-between border-b border-hairline px-2 text-left text-sm transition-colors ${
+              !filters.seri
+                ? "bg-surface font-medium text-ink"
+                : "text-ink-secondary hover:bg-surface/60 hover:text-ink"
+            }`}
+          >
+            <span>Tümü</span>
+            <span className="font-mono text-xs tabular-nums text-ink-secondary">
+              {PRODUCTS.length}
+            </span>
+          </button>
+
+          {SERIES_OPTIONS.map((option) => {
+            const active = filters.seri === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() =>
+                  onChange({
+                    seri: active ? undefined : option.value,
+                  })
+                }
+                className={`flex min-h-11 items-center justify-between border-b border-hairline px-2 text-left text-sm transition-colors ${
+                  active
+                    ? "bg-surface font-medium text-ink"
+                    : "text-ink-secondary hover:bg-surface/60 hover:text-ink"
+                }`}
+              >
+                <span>{option.label}</span>
+                <span className="font-mono text-xs tabular-nums text-ink-secondary">
+                  {SERIES_COUNTS[option.value]}
                 </span>
               </button>
             );

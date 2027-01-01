@@ -247,7 +247,7 @@ describe("calculatePricing", () => {
         { slug: "kemik-280-boxy-tee", size: "M", quantity: 0 },
         { slug: "kemik-280-boxy-tee", size: "M", quantity: -3 },
         { slug: "kemik-280-boxy-tee", size: "M", quantity: Number.NaN },
-        { slug: "washed-twill-6-panel-cap", size: "Tek Beden", quantity: 1.9 },
+        { slug: "silentium-290-tisort", size: "M", quantity: 1.9 },
       ],
       "standard",
       "   "
@@ -255,9 +255,9 @@ describe("calculatePricing", () => {
 
     expect(breakdown.lines).toHaveLength(1);
     expect(breakdown.itemCount).toBe(1);
-    expect(breakdown.subtotal).toBe(790);
+    expect(breakdown.subtotal).toBe(1490);
     expect(breakdown.coupon).toBeNull();
-    expect(breakdown.total).toBe(790 + STANDARD_SHIPPING_FEE);
+    expect(breakdown.total).toBe(1490 + STANDARD_SHIPPING_FEE);
   });
 });
 
@@ -286,15 +286,15 @@ describe("storage helpers and sanitizers", () => {
       { slug: "siyah-520-heavy-hoodie", size: "S", quantity: 5 },
       // Out of stock variant (stock 0) -> dropped.
       { slug: "siyah-520-heavy-hoodie", size: "XS", quantity: 1 },
-      // Invalid size for apparel -> dropped.
+      // Invalid legacy size -> dropped.
       { slug: "kemik-280-boxy-tee", size: "Tek Beden", quantity: 1 },
       // Unknown product -> dropped.
       { slug: "fake-slug", size: "M", quantity: 1 },
       // Invalid quantity -> dropped.
       { slug: "kemik-280-boxy-tee", size: "M", quantity: 0 },
       { slug: "kemik-280-boxy-tee", size: "L", quantity: Number.NaN },
-      // Accessory valid with decimal quantity floored.
-      { slug: "washed-twill-6-panel-cap", size: "Tek Beden", quantity: 2.7 },
+      // Valid graphic tee with decimal quantity floored.
+      { slug: "silentium-290-tisort", size: "M", quantity: 2.7 },
       // Malformed entries.
       null,
       "bad",
@@ -302,7 +302,7 @@ describe("storage helpers and sanitizers", () => {
 
     expect(sanitizeCartItems(raw)).toEqual([
       { slug: "siyah-520-heavy-hoodie", size: "S", quantity: 2 },
-      { slug: "washed-twill-6-panel-cap", size: "Tek Beden", quantity: 2 },
+      { slug: "silentium-290-tisort", size: "M", quantity: 2 },
     ]);
     expect(sanitizeCartItems("not-an-array")).toEqual([]);
   });
@@ -314,9 +314,9 @@ describe("storage helpers and sanitizers", () => {
         "unknown-slug",
         "kemik-280-boxy-tee",
         123,
-        "washed-twill-6-panel-cap",
+        "silentium-290-tisort",
       ])
-    ).toEqual(["kemik-280-boxy-tee", "washed-twill-6-panel-cap"]);
+    ).toEqual(["kemik-280-boxy-tee", "silentium-290-tisort"]);
     expect(sanitizeWishlist(null)).toEqual([]);
 
     expect(sanitizeCoupon(" hosgeldin10 ")).toBe("HOSGELDIN10");

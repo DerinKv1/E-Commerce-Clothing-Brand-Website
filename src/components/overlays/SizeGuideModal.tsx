@@ -13,23 +13,34 @@ interface ApparelMeasurementRow {
   shoulder: number;
 }
 
-interface AccessoryMeasurementRow {
-  name: string;
-  size: string;
-  dimensions: string;
-  note: string;
+interface TrouserMeasurementRow {
+  size: "XS" | "S" | "M" | "L" | "XL";
+  waist: number;
+  inseam: number;
+  hem: number;
 }
 
-const APPAREL_TABLES: Record<
-  Exclude<CategorySlug, "aksesuar">,
+const TOP_TABLES: Record<
+  Exclude<CategorySlug, "pantolon">,
   {
     fitSummary: string;
     rows: readonly ApparelMeasurementRow[];
   }
 > = {
-  "t-shirt": {
+  tisort: {
     fitSummary:
-      "280–300 GSM ağır jarse · Boxy, Relaxed ve Oversize kalıplarda düşen omuz ve tok yaka ribanası.",
+      "280–300 GSM baskılı ağır süprem · Boxy, Relaxed ve Oversize kalıplarda düşen omuz ve tok yaka ribanası.",
+    rows: [
+      { size: "XS", chest: 54, length: 67, shoulder: 50 },
+      { size: "S", chest: 57, length: 69, shoulder: 52 },
+      { size: "M", chest: 60, length: 72, shoulder: 54 },
+      { size: "L", chest: 63, length: 74, shoulder: 56 },
+      { size: "XL", chest: 66, length: 77, shoulder: 58 },
+    ],
+  },
+  "basic-tisort": {
+    fitSummary:
+      "280–300 GSM baskısız ağır süprem · Günlük katmanlamaya uygun tok yaka ve dengeli gövde boyu.",
     rows: [
       { size: "XS", chest: 54, length: 67, shoulder: 50 },
       { size: "S", chest: 57, length: 69, shoulder: 52 },
@@ -71,34 +82,45 @@ const APPAREL_TABLES: Record<
       { size: "XL", chest: 71, length: 74, shoulder: 64 },
     ],
   },
+  ceket: {
+    fitSummary:
+      "340–420 GSM ağır dokuma twill ve mat teknik kabuk · Kalın hoodie üzerine rahat oturan geniş omuz ve kol evi.",
+    rows: [
+      { size: "XS", chest: 58, length: 67, shoulder: 52 },
+      { size: "S", chest: 61, length: 69, shoulder: 54 },
+      { size: "M", chest: 64, length: 72, shoulder: 56 },
+      { size: "L", chest: 67, length: 74, shoulder: 58 },
+      { size: "XL", chest: 70, length: 76, shoulder: 60 },
+    ],
+  },
 };
 
-const ACCESSORY_ROWS: readonly AccessoryMeasurementRow[] = [
-  {
-    name: "Washed Twill 6-Panel Cap",
-    size: "Tek Beden",
-    dimensions: "55–61 cm",
-    note: "Metal arka toka ile ayarlanabilir",
-  },
-  {
-    name: "Heavy 16oz Canvas Studio Tote",
-    size: "Tek Beden",
-    dimensions: "42 × 38 × 12 cm",
-    note: "Körüklü taban ve güçlendirilmiş omuz askısı",
-  },
-];
+const TROUSER_TABLE: {
+  fitSummary: string;
+  rows: readonly TrouserMeasurementRow[];
+} = {
+  fitSummary:
+    "340–380 GSM dokuma kumaş pantolonlar (kot değildir) · Straight pileli ve Baggy gabardin kesimler.",
+  rows: [
+    { size: "XS", waist: 37, inseam: 74, hem: 22 },
+    { size: "S", waist: 39, inseam: 76, hem: 23 },
+    { size: "M", waist: 41, inseam: 78, hem: 24 },
+    { size: "L", waist: 44, inseam: 80, hem: 25 },
+    { size: "XL", waist: 47, inseam: 81, hem: 26 },
+  ],
+};
 
 export function SizeGuideModal() {
   const { activeOverlay, sizeGuideCategory, closeOverlay } = useOverlay();
   const [selectedCategory, setSelectedCategory] =
-    useState<CategorySlug>("t-shirt");
+    useState<CategorySlug>("tisort");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const isOpen = activeOverlay === "size-guide";
 
   useEffect(() => {
     if (isOpen) {
-      setSelectedCategory(sizeGuideCategory ?? "t-shirt");
+      setSelectedCategory(sizeGuideCategory ?? "tisort");
     }
   }, [isOpen, sizeGuideCategory]);
 
@@ -196,59 +218,59 @@ export function SizeGuideModal() {
         className="max-h-[65svh] flex-1 overflow-y-auto px-5 py-5"
       >
         <p className="text-sm text-ink-secondary">
-          {selectedCategory === "aksesuar"
-            ? "Aksesuar parçaları tek beden olarak üretilir ve günlük kullanıma uygun ölçülere sahiptir."
-            : APPAREL_TABLES[selectedCategory].fitSummary}
+          {selectedCategory === "pantolon"
+            ? TROUSER_TABLE.fitSummary
+            : TOP_TABLES[selectedCategory].fitSummary}
         </p>
 
         <div className="mt-4 overflow-x-auto border border-hairline">
-          {selectedCategory === "aksesuar" ? (
-            <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
+          {selectedCategory === "pantolon" ? (
+            <table className="w-full min-w-[22rem] border-collapse text-left text-sm">
               <thead className="border-b border-hairline bg-surface">
                 <tr>
                   <th
                     scope="col"
-                    className="px-3.5 py-2.5 font-medium text-ink"
-                  >
-                    Ürün
-                  </th>
-                  <th
-                    scope="col"
-                    className="px-3.5 py-2.5 font-medium text-ink"
+                    className="px-4 py-2.5 font-medium text-ink"
                   >
                     Beden
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-2.5 font-medium text-ink"
+                    className="px-4 py-2.5 font-medium text-ink"
                   >
-                    Ölçü
+                    Bel (cm)
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-2.5 font-medium text-ink"
+                    className="px-4 py-2.5 font-medium text-ink"
                   >
-                    Not
+                    İç Boy (cm)
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-2.5 font-medium text-ink"
+                  >
+                    Paça (cm)
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline bg-elevated">
-                {ACCESSORY_ROWS.map((row) => (
-                  <tr key={row.name}>
+                {TROUSER_TABLE.rows.map((row) => (
+                  <tr key={row.size}>
                     <th
                       scope="row"
-                      className="px-3.5 py-3 font-medium text-ink"
+                      className="px-4 py-3 font-mono font-medium text-ink"
                     >
-                      {row.name}
-                    </th>
-                    <td className="px-3.5 py-3 text-ink-secondary whitespace-nowrap">
                       {row.size}
+                    </th>
+                    <td className="px-4 py-3 font-mono text-ink-secondary tabular-nums">
+                      {row.waist}
                     </td>
-                    <td className="px-3.5 py-3 font-mono text-ink tabular-nums whitespace-nowrap">
-                      {row.dimensions}
+                    <td className="px-4 py-3 font-mono text-ink-secondary tabular-nums">
+                      {row.inseam}
                     </td>
-                    <td className="px-3.5 py-3 text-ink-secondary">
-                      {row.note}
+                    <td className="px-4 py-3 font-mono text-ink-secondary tabular-nums">
+                      {row.hem}
                     </td>
                   </tr>
                 ))}
@@ -285,7 +307,7 @@ export function SizeGuideModal() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline bg-elevated">
-                {APPAREL_TABLES[selectedCategory].rows.map((row) => (
+                {TOP_TABLES[selectedCategory].rows.map((row) => (
                   <tr key={row.size}>
                     <th
                       scope="row"
@@ -313,12 +335,10 @@ export function SizeGuideModal() {
           <p>
             Ölçüler düz zemin üzerinde ±1 cm toleransla verilmiştir.
           </p>
-          {selectedCategory !== "aksesuar" ? (
-            <p className="text-ink-muted">
-              {activeCategoryMeta?.shortLabel} kalıpları günlük rahat hacimlidir;
-              daha yakın bir duruş için bir beden küçük tercih edebilirsiniz.
-            </p>
-          ) : null}
+          <p className="text-ink-muted">
+            {activeCategoryMeta?.shortLabel} kalıpları günlük rahat hacimlidir;
+            daha yakın bir duruş için bir beden küçük tercih edebilirsiniz.
+          </p>
         </div>
       </div>
     </NativeDialog>
