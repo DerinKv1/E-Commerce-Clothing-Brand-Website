@@ -27,10 +27,10 @@ import {
 } from "@/lib/lookbook";
 
 describe("catalog invariants", () => {
-  it("contains the exact 25-SKU distribution across 7 categories, 10 colors, and 8 featured items", () => {
-    expect(PRODUCTS).toHaveLength(25);
+  it("contains the exact 29-SKU distribution across 7 categories, 11 colors, and 8 featured items", () => {
+    expect(PRODUCTS).toHaveLength(29);
     expect(CATEGORIES).toHaveLength(7);
-    expect(Object.keys(COLOR_META)).toHaveLength(10);
+    expect(Object.keys(COLOR_META)).toHaveLength(11);
     expect(HOME_CATEGORIES.map((c) => c.slug)).toEqual([
       "tisort",
       "basic-tisort",
@@ -43,8 +43,8 @@ describe("catalog invariants", () => {
       return acc;
     }, {});
     expect(counts).toEqual({
-      tisort: 6,
-      "basic-tisort": 4,
+      tisort: 8,
+      "basic-tisort": 6,
       hoodie: 6,
       sweatshirt: 3,
       "zip-hoodie": 2,
@@ -57,14 +57,14 @@ describe("catalog invariants", () => {
       return acc;
     }, {});
     expect(seriesCounts).toEqual({
-      basic: 16,
-      graphic: 9,
+      basic: 18,
+      graphic: 11,
     });
 
     expect(FEATURED_PRODUCTS).toHaveLength(8);
     expect(new Set(FEATURED_PRODUCTS.map((p) => p.category)).size).toBe(7);
-    expect(new Set(PRODUCTS.map((p) => p.slug)).size).toBe(25);
-    expect(new Set(PRODUCTS.map((p) => p.sku)).size).toBe(25);
+    expect(new Set(PRODUCTS.map((p) => p.slug)).size).toBe(29);
+    expect(new Set(PRODUCTS.map((p) => p.sku)).size).toBe(29);
     expect(CATEGORIES.map((c) => c.slug)).not.toContain("aksesuar");
   });
 
@@ -91,6 +91,7 @@ describe("catalog invariants", () => {
   });
 
   it("marks light swatches with needsBorder and handles stock/sibling helpers", () => {
+    expect(COLOR_META.beyaz.needsBorder).toBe(true);
     expect(COLOR_META.kemik.needsBorder).toBe(true);
     expect(COLOR_META.tas.needsBorder).toBe(true);
     expect(COLOR_META.siyah.needsBorder).toBe(false);
@@ -270,10 +271,10 @@ describe("filterAndSortProducts", () => {
 
     expect(
       filterAndSortProducts(PRODUCTS, parseCatalogFilters({ seri: "graphic" }))
-    ).toHaveLength(9);
+    ).toHaveLength(11);
     expect(
       filterAndSortProducts(PRODUCTS, parseCatalogFilters({ seri: "basic" }))
-    ).toHaveLength(16);
+    ).toHaveLength(18);
     expect(
       filterAndSortProducts(PRODUCTS, parseCatalogFilters({ kategori: "ceket" }))
     ).toHaveLength(2);
@@ -321,7 +322,7 @@ describe("filterAndSortProducts", () => {
       PRODUCTS,
       parseCatalogFilters({ q: "baskili" })
     );
-    expect(baskili).toHaveLength(9);
+    expect(baskili).toHaveLength(11);
 
     const bySku = filterAndSortProducts(
       PRODUCTS,

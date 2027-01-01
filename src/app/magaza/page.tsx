@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: buildOpenGraph({
     title: "Mağaza — KORA",
     description:
-      "Kategori, seri, beden, renk ve kalıba göre filtreleyin; 25 parçalık KORA ağır gramajlı günlük giyim koleksiyonunu inceleyin.",
+      "Kategori, seri, beden, renk ve kalıba göre filtreleyin; 29 parçalık KORA ağır gramajlı günlük giyim koleksiyonunu inceleyin.",
   }),
 };
 

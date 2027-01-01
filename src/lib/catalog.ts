@@ -10,6 +10,7 @@ export type CategorySlug =
 export type ProductSeries = "basic" | "graphic";
 
 export type ColorToken =
+  | "beyaz"
   | "kemik"
   | "tas"
   | "toprak"
@@ -106,6 +107,13 @@ export const ALL_FITS: readonly FitType[] = [
 ];
 
 export const COLOR_META: Record<ColorToken, ColorMeta> = {
+  beyaz: {
+    token: "beyaz",
+    label: "Beyaz",
+    hex: "#F4F3EF",
+    needsBorder: true,
+    borderHex: "#8C867C",
+  },
   kemik: {
     token: "kemik",
     label: "Kemik",
@@ -270,6 +278,8 @@ const STANDARD_SHIPPING_NOTE =
   "İstanbul içi ve yurt geneli standart kargo ₺149; indirim sonrası ₺2.500 ve üzeri siparişlerde ücretsizdir. Ekspres kargo ₺249'dur (demo sipariştir, gerçek gönderim yapılmaz).";
 
 const BASIC_TEE_SIBLINGS = [
+  "beyaz-280-boxy-basic-tee",
+  "siyah-290-relaxed-basic-tee",
   "kemik-280-boxy-tee",
   "zeytin-280-boxy-tee",
   "toprak-290-relaxed-tee",
@@ -277,6 +287,8 @@ const BASIC_TEE_SIBLINGS = [
 ] as const;
 
 const GRAPHIC_TEE_SIBLINGS = [
+  "orizon-280-beyaz-tisort",
+  "monolith-300-siyah-tisort",
   "silentium-290-tisort",
   "fatum-290-tisort",
   "forma-280-tisort",
@@ -316,7 +328,69 @@ const TROUSER_SIBLINGS = [
 ] as const;
 
 export const PRODUCTS: readonly Product[] = [
-  // --- BASIC TIŞÖRT (4) ---
+  // --- BASIC TIŞÖRT (6) ---
+  {
+    slug: "beyaz-280-boxy-basic-tee",
+    sku: "KORA-TS-280-BYZ",
+    name: "Beyaz 280 Boxy Basic Tişört",
+    category: "basic-tisort",
+    series: "basic",
+    price: 1190,
+    gsmValue: 280,
+    gsmLabel: "280 GSM",
+    fabricLabel: "Ağır Süprem Pamuk",
+    fit: "Boxy",
+    color: "beyaz",
+    colorLabel: "Beyaz",
+    featured: false,
+    featuredOrder: 9,
+    releaseOrder: 26,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 4, S: 6, M: 8, L: 6, XL: 4 },
+    siblingSlugs: BASIC_TEE_SIBLINGS.filter((s) => s !== "beyaz-280-boxy-basic-tee"),
+    image: "/images/products/beyaz-280-boxy-basic-tee.png",
+    imageAlt: "Optik beyaz rengi 280 GSM boxy kesim ağır gramajlı basic tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "280 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "İç göstermeyen 280 GSM mat optik beyaz süprem pamuklu kumaştan üretilen boxy basic tişört. Geniş omuz hattı ve kalın ribana yaka bandıyla dört mevsim temel katman olarak tasarlandı.",
+    composition: "%100 pamuk, sık örülmüş mat yüzeyli ağır süprem jarse (280 GSM).",
+    fitNotes:
+      "Boxy kesim: omuzda geniş, boyda dengelidir. Daha oturmuş bir duruş için bir beden küçük tercih edilebilir.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "siyah-290-relaxed-basic-tee",
+    sku: "KORA-TS-290-SYH",
+    name: "Siyah 290 Rahat Kesim Basic Tişört",
+    category: "basic-tisort",
+    series: "basic",
+    price: 1290,
+    gsmValue: 290,
+    gsmLabel: "290 GSM",
+    fabricLabel: "Ağır Süprem Pamuk",
+    fit: "Relaxed",
+    color: "siyah",
+    colorLabel: "Yıkamalı Siyah",
+    featured: false,
+    featuredOrder: 10,
+    releaseOrder: 27,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 4, S: 7, M: 8, L: 6, XL: 3 },
+    siblingSlugs: BASIC_TEE_SIBLINGS.filter((s) => s !== "siyah-290-relaxed-basic-tee"),
+    image: "/images/products/siyah-290-relaxed-basic-tee.png",
+    imageAlt: "Yıkamalı siyah rengi 290 GSM rahat kesim ağır gramajlı basic tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "290 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Derin mat siyah tonunda 290 GSM rahat kesim basic tişört. Parlamayan kuru yüzeyi ve sarkmayan yaka ribanasıyla tekil veya ceket içi kullanıma hazırdır.",
+    composition: "%100 pamuk, ön yıkamalı ağır süprem jarse (290 GSM).",
+    fitNotes:
+      "Relaxed kesim: omuzdan aşağı düz ve dengeli iner. Günlük bedeninizi tercih edebilirsiniz.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
   {
     slug: "kemik-280-boxy-tee",
     sku: "KORA-TS-280-KMK",
@@ -442,7 +516,71 @@ export const PRODUCTS: readonly Product[] = [
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
 
-  // --- BASKILI TIŞÖRT (6) ---
+  // --- BASKILI TIŞÖRT (8) ---
+  {
+    slug: "orizon-280-beyaz-tisort",
+    sku: "KORA-GT-280-ORZ",
+    name: "ORIZON 280 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "ORIZON · 02",
+    price: 1390,
+    gsmValue: 280,
+    gsmLabel: "280 GSM",
+    fabricLabel: "Emprime Baskılı Süprem",
+    fit: "Oversize",
+    color: "beyaz",
+    colorLabel: "Beyaz",
+    featured: false,
+    featuredOrder: 11,
+    releaseOrder: 28,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 4, S: 6, M: 8, L: 6, XL: 3 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "orizon-280-beyaz-tisort"),
+    image: "/images/products/orizon-280-beyaz-tisort.png",
+    imageAlt: "Beyaz rengi 280 GSM ORIZON ufuk çizgisi desenli baskılı tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "280 GSM ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Mat optik beyaz 280 GSM oversize gövde üzerinde kömür tonlu ince çizgi ufuk ve meridyen diyagramı ile 'ORIZON · 02' mikro tipografi taşır.",
+    composition: "%100 pamuk, sık örülmüş mat süprem jarse (280 GSM), su bazlı emprime baskı.",
+    fitNotes:
+      "Oversize kesim: düşük omuzlu ve ferah hacimlidir. Tam oturmuş bir siluet için bir beden küçük seçilebilir.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
+  {
+    slug: "monolith-300-siyah-tisort",
+    sku: "KORA-GT-300-MON",
+    name: "MONOLITH 300 Tişört",
+    category: "tisort",
+    series: "graphic",
+    printTitle: "MONOLITH · İST",
+    price: 1490,
+    gsmValue: 300,
+    gsmLabel: "300 GSM",
+    fabricLabel: "Yıkamalı Baskılı Jarse",
+    fit: "Boxy",
+    color: "siyah",
+    colorLabel: "Yıkamalı Siyah",
+    featured: false,
+    featuredOrder: 12,
+    releaseOrder: 29,
+    sizes: APPAREL_SIZES,
+    stock: { XS: 3, S: 6, M: 8, L: 5, XL: 3 },
+    siblingSlugs: GRAPHIC_TEE_SIBLINGS.filter((s) => s !== "monolith-300-siyah-tisort"),
+    image: "/images/products/monolith-300-siyah-tisort.png",
+    imageAlt: "Yıkamalı siyah rengi 300 GSM MONOLITH mimari sütun desenli baskılı tişört",
+    detailImage: "/images/details/fabric-jersey-280gsm.png",
+    detailAlt: "300 GSM yıkamalı ağır süprem pamuklu örme kumaş yakın çekim dokusu",
+    description:
+      "Yıkamalı siyah 300 GSM boxy gövde üzerinde kırık beyaz üçlü mimari monolit çizgileri ve serif 'MONOLITH' başlığı yer alır. Sade, dengeli ve zamansız bir grafik ifade.",
+    composition: "%100 pamuk, ön yıkamalı ağır jarse (300 GSM), nefes alan su bazlı emprime baskı.",
+    fitNotes:
+      "Boxy kesim: omuzda geniş, boyda dengelidir. Günlük bedeninizi tercih edebilirsiniz.",
+    careInstructions: STANDARD_CARE_KNIT,
+    shippingNote: STANDARD_SHIPPING_NOTE,
+  },
   {
     slug: "silentium-290-tisort",
     sku: "KORA-GT-290-SIL",
