@@ -57,8 +57,8 @@ describe("catalog invariants", () => {
       return acc;
     }, {});
     expect(seriesCounts).toEqual({
-      basic: 18,
-      graphic: 11,
+      basic: 16,
+      graphic: 13,
     });
 
     expect(FEATURED_PRODUCTS).toHaveLength(8);
@@ -271,10 +271,10 @@ describe("filterAndSortProducts", () => {
 
     expect(
       filterAndSortProducts(PRODUCTS, parseCatalogFilters({ seri: "graphic" }))
-    ).toHaveLength(11);
+    ).toHaveLength(13);
     expect(
       filterAndSortProducts(PRODUCTS, parseCatalogFilters({ seri: "basic" }))
-    ).toHaveLength(18);
+    ).toHaveLength(16);
     expect(
       filterAndSortProducts(PRODUCTS, parseCatalogFilters({ kategori: "ceket" }))
     ).toHaveLength(2);
@@ -322,7 +322,7 @@ describe("filterAndSortProducts", () => {
       PRODUCTS,
       parseCatalogFilters({ q: "baskili" })
     );
-    expect(baskili).toHaveLength(11);
+    expect(baskili).toHaveLength(13);
 
     const bySku = filterAndSortProducts(
       PRODUCTS,

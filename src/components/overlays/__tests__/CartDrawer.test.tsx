@@ -239,7 +239,7 @@ describe("CartDrawer", () => {
     // Increase qty to 2 -> subtotal ₺5.380 (>= ₺3.000), KORA15 succeeds
     await user.click(
       screen.getByRole("button", {
-        name: "Sıcak Taş 460 Oversize Hoodie (L) adedini artır",
+        name: "Sıcak Taş 460 Baskılı Hoodie (L) adedini artır",
       })
     );
     await user.click(applyBtn);
@@ -255,7 +255,7 @@ describe("CartDrawer", () => {
     // Decrement back to 1 -> subtotal ₺2.690 (< ₺3.000), KORA15 dynamically suspended
     await user.click(
       screen.getByRole("button", {
-        name: "Sıcak Taş 460 Oversize Hoodie (L) adedini azalt",
+        name: "Sıcak Taş 460 Baskılı Hoodie (L) adedini azalt",
       })
     );
     expect(screen.getByRole("status")).toHaveTextContent(
