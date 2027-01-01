@@ -5,7 +5,6 @@ import { CollectionSpotlights } from "@/components/home/CollectionSpotlights";
 import { FabricLabSection } from "@/components/home/FabricLabSection";
 import { FlagshipShowcase } from "@/components/home/FlagshipShowcase";
 import { HeroAnimatedBackdrop } from "@/components/home/HeroAnimatedBackdrop";
-import { HeroGarmentStage } from "@/components/home/HeroGarmentStage";
 import { HeroHeadline } from "@/components/home/HeroHeadline";
 import { LandingNewsletterForm } from "@/components/home/LandingNewsletterForm";
 import { LookbookStoryStrip } from "@/components/home/LookbookStoryStrip";
@@ -38,50 +37,44 @@ export default function HomePage() {
         }}
       />
 
-      {/* Chapter 0 — Animated WebGL Backdrop + Floating High-Res Graphic Garment Stage */}
+      {/* Chapter 0 — Full-Bleed Animated Hero Backdrop (ready for model motion layer) */}
       <section className="relative flex min-h-[88svh] w-full items-center overflow-hidden border-b border-hairline bg-photo-bg lg:min-h-[min(100svh,880px)]">
         <HeroAnimatedBackdrop />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-28 sm:px-6 sm:pb-20 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="max-w-xl lg:col-span-6">
-              <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
-                {BRAND_CITY} · Ağır Gramajlı Günlük Giyim
-              </p>
-              <HeroHeadline text={BRAND_TAGLINE} />
-              <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
-                280–300 GSM baskılı ve basic penye süprem tişörtler, 460–520 GSM
-                French Terry üstler, twill ceketler ve dökümlü kumaş pantolonlar.
-                Gürültüden uzak, kalıcı günlük formlar.
-              </p>
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
+              {BRAND_CITY} · Ağır Gramajlı Günlük Giyim
+            </p>
+            <HeroHeadline text={BRAND_TAGLINE} />
+            <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
+              280–300 GSM baskılı ve basic penye süprem tişörtler, 460–520 GSM
+              French Terry üstler, twill ceketler ve dökümlü kumaş pantolonlar.
+              Gürültüden uzak, kalıcı günlük formlar.
+            </p>
 
-              <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
-                <Magnet
-                  padding={28}
-                  magnetStrength={5}
-                  maxOffset={6}
-                  scale={1.01}
-                  wrapperClassName="inline-block"
-                >
-                  <Link
-                    href="/magaza"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-ink px-6 text-sm font-medium text-elevated transition-colors hover:bg-accent-earth"
-                  >
-                    <span>Mağazayı Keşfet</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Magnet>
+            <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
+              <Magnet
+                padding={28}
+                magnetStrength={5}
+                maxOffset={6}
+                scale={1.01}
+                wrapperClassName="inline-block"
+              >
                 <Link
-                  href="/magaza?kategori=tisort"
-                  className="inline-flex min-h-12 items-center rounded-[2px] border border-ink bg-canvas/85 px-6 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-elevated"
+                  href="/magaza"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-ink px-6 text-sm font-medium text-elevated transition-colors hover:bg-accent-earth"
                 >
-                  Baskılı Tişörtler
+                  <span>Mağazayı Keşfet</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <HeroGarmentStage />
+              </Magnet>
+              <Link
+                href="/magaza?kategori=tisort"
+                className="inline-flex min-h-12 items-center rounded-[2px] border border-ink bg-canvas/85 px-6 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:bg-ink hover:text-elevated"
+              >
+                Baskılı Tişörtler
+              </Link>
             </div>
           </div>
         </div>

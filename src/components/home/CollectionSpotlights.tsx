@@ -84,10 +84,10 @@ export function CollectionSpotlights() {
           </div>
 
           <Link
-            href="/magaza?seri=graphic"
+            href="/magaza?kategori=tisort"
             className="inline-flex min-h-11 items-center gap-1.5 self-start border-b border-border-control pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:text-accent-earth sm:self-auto"
           >
-            <span>Baskılı Seriyi Gör</span>
+            <span>Baskılı Tişörtleri Gör</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

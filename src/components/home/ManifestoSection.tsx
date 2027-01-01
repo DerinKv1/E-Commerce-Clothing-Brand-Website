@@ -12,7 +12,7 @@ const MANIFESTO_PILLARS = [
     label: "Form",
     title: "Düşük omuz, dengeli hacim.",
     body: "Her kalıp tek başına ya da katmanlı giyimde aynı dik duruşu koruyacak şekilde oranlandı. Yaka ribanaları ilk yıkamadan sonra sarkmaz; etek ucu belde toplanmaz.",
-    metric: "36 Parça · 7 Kategori",
+    metric: "63 Parça · 7 Kategori",
   },
   {
     index: "02",

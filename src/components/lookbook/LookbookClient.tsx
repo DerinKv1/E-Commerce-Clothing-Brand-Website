@@ -432,7 +432,7 @@ export function LookbookClient() {
               Koleksiyon
             </p>
             <h2 className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
-              Tüm 36 parçayı filtreleyerek keşfedin
+              Tüm 63 parçayı filtreleyerek keşfedin
             </h2>
           </div>
           <Link

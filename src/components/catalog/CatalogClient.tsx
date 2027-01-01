@@ -161,16 +161,6 @@ export function CatalogClient() {
       });
     }
 
-    if (filters.seri) {
-      const seriesLabel = filters.seri === "graphic" ? "Baskılı" : "Düz (Basic)";
-      chips.push({
-        key: "seri",
-        label: `Seri: ${seriesLabel}`,
-        removeLabel: `${seriesLabel} seri filtresini kaldır`,
-        patch: { seri: undefined },
-      });
-    }
-
     if (filters.beden) {
       chips.push({
         key: "beden",
