@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
@@ -86,14 +86,39 @@ function ActiveDesktopNav({ pathname }: { pathname: string }) {
 
 export function Header() {
   const pathname = usePathname() ?? "/";
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
   const { openCart, openMobileMenu, openSearch } = useOverlay();
   const { cartCount, wishlistCount, hydrated } = useStore();
+
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(false);
+      return;
+    }
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 48);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isHome]);
 
   const displayedCartCount = hydrated ? cartCount : 0;
   const displayedWishlistCount = hydrated ? wishlistCount : 0;
 
+  const headerClassName = isHome
+    ? `fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled
+          ? "border-hairline bg-canvas/95 backdrop-blur-sm"
+          : "border-transparent bg-transparent"
+      }`
+    : "sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-sm";
+
   return (
-    <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
+    <header className={headerClassName} data-header-mode={isHome && !scrolled ? "transparent" : "solid"}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-1">
           <button
