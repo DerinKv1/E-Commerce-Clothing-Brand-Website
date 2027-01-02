@@ -8,7 +8,7 @@ const FLAGSHIP_SLUGS = [
   "silentium-290-tisort",
   "umbra-480-hoodie",
   "vectis-twill-is-ceketi",
-  "amplum-baggy-gabardin-pantolon",
+  "noctis-500-sirt-baskili-hoodie",
 ] as const;
 
 export function FlagshipShowcase() {

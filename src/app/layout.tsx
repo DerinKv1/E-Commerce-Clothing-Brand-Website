@@ -23,7 +23,7 @@ const OPEN_SAUCE_FONTS_HREF =
 
 const DEFAULT_TITLE = "KORA — Ağır Gramajlı Günlük Formlar";
 const DEFAULT_DESCRIPTION =
-  "İstanbul doğumlu minimal ağır gramajlı günlük giyim. 280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler, twill ceketler ve dokuma kumaş pantolonlar.";
+  "İstanbul doğumlu minimal ağır gramajlı günlük giyim. 280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler ve twill ceketler.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

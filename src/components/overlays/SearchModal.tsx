@@ -12,7 +12,7 @@ import { filterAndSortProducts } from "@/lib/filters";
 import { formatTRY } from "@/lib/format";
 
 const MAX_INSTANT_RESULTS = 6;
-const QUICK_SUGGESTIONS = ["SILENTIUM", "480", "ceket", "pantolon", "lacivert", "baskılı"] as const;
+const QUICK_SUGGESTIONS = ["SILENTIUM", "480", "ceket", "hoodie", "lacivert", "baskılı"] as const;
 
 export function SearchModal() {
   const router = useRouter();
@@ -98,7 +98,7 @@ export function SearchModal() {
               autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Ürün, renk, kalıp veya GSM ara (ör. 480, ceket, pantolon)"
+              placeholder="Ürün, renk, kalıp veya GSM ara (ör. 480, ceket, hoodie)"
               autoComplete="off"
               enterKeyHint="search"
               className="w-full py-2 pr-3 pl-10 text-ink placeholder:text-ink-muted"
@@ -120,7 +120,7 @@ export function SearchModal() {
               Hızlı kategoriler
             </p>
             <ul className="mt-2.5 divide-y divide-hairline border-y border-hairline">
-              {CATEGORIES.map((category) => (
+              {CATEGORIES.filter((category) => category.slug !== "pantolon").map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/magaza?kategori=${category.slug}`}

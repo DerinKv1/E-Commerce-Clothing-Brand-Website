@@ -124,30 +124,34 @@ export function SizeGuideModal() {
     }
   }, [isOpen, sizeGuideCategory]);
 
+  const visibleCategories = CATEGORIES.filter(
+    (category) => category.slug !== "pantolon"
+  );
+
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
     let nextIndex: number | null = null;
     if (event.key === "ArrowRight") {
-      nextIndex = (index + 1) % CATEGORIES.length;
+      nextIndex = (index + 1) % visibleCategories.length;
     } else if (event.key === "ArrowLeft") {
-      nextIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length;
+      nextIndex = (index - 1 + visibleCategories.length) % visibleCategories.length;
     } else if (event.key === "Home") {
       nextIndex = 0;
     } else if (event.key === "End") {
-      nextIndex = CATEGORIES.length - 1;
+      nextIndex = visibleCategories.length - 1;
     }
 
     if (nextIndex !== null) {
       event.preventDefault();
-      const nextCategory = CATEGORIES[nextIndex];
+      const nextCategory = visibleCategories[nextIndex];
       setSelectedCategory(nextCategory.slug);
       tabRefs.current[nextIndex]?.focus();
     }
   };
 
-  const activeCategoryMeta = CATEGORIES.find(
+  const activeCategoryMeta = visibleCategories.find(
     (category) => category.slug === selectedCategory
   );
 
@@ -182,7 +186,7 @@ export function SizeGuideModal() {
         aria-label="Kategori beden tabloları"
         className="flex overflow-x-auto border-b border-hairline bg-canvas px-5"
       >
-        {CATEGORIES.map((category, index) => {
+        {visibleCategories.map((category, index) => {
           const isActive = category.slug === selectedCategory;
           return (
             <button

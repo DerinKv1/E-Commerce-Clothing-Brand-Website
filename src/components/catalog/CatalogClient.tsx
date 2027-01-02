@@ -217,7 +217,7 @@ export function CatalogClient() {
             <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-secondary">
               {activeCategoryMeta
                 ? activeCategoryMeta.description
-                : "280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler, twill ceketler ve kumaş pantolonlar."}
+                : "280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler ve twill ceketler."}
             </p>
           </div>
 

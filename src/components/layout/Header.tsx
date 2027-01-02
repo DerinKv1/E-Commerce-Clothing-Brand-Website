@@ -24,7 +24,6 @@ const NAV_ITEMS: readonly NavItem[] = [
   },
   { label: "Hoodie", href: "/magaza?kategori=hoodie", category: "hoodie" },
   { label: "Ceket", href: "/magaza?kategori=ceket", category: "ceket" },
-  { label: "Pantolon", href: "/magaza?kategori=pantolon", category: "pantolon" },
   { label: "Lookbook", href: "/lookbook" },
 ];
 

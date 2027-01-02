@@ -45,12 +45,12 @@ const FABRICS = [
     weave: "Fırçalanmış Twill · Sık Dokuma Gabardin",
     title: "Ağır Dokuma Twill & Gabardin",
     description:
-      "Denim dışı sık dokuma twill ve gabardin yüzeyler. Formunu koruyan boxy iş ceketi omuz yapısı ve dökümlü kumaş pantolon silüetleri.",
-    usage: "Boxy İş Ceketi & Kumaş Pantolon",
+      "Denim dışı sık dokuma twill ve gabardin yüzeyler. Formunu koruyan boxy iş ceketi omuz yapısı ve tok dış giyim silüetleri.",
+    usage: "Boxy İş Ceketi & Dış Giyim",
     src: "/images/details/fabric-canvas-16oz.png",
     alt: "340–420 GSM ağır dokuma twill ve gabardin kumaş makro dokusu",
     href: "/magaza?kategori=ceket",
-    linkLabel: "Ceket ve Pantolonlar",
+    linkLabel: "Ceketleri İncele",
   },
 ] as const;
 

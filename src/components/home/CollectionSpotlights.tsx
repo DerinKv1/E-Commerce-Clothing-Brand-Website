@@ -14,9 +14,9 @@ const SPOTLIGHTS = [
     href: "/magaza?kategori=tisort",
     src: "/images/products/silentium-290-tisort.png",
     alt: "Gece lacivert SILENTIUM 290 GSM baskılı tişört stüdyo çekimi",
-    colSpan: "lg:col-span-7",
-    aspectClass: "aspect-[4/5] lg:aspect-[16/10]",
-    sizes: "(max-width: 1023px) 100vw, 58vw",
+    colSpan: "",
+    aspectClass: "aspect-[4/5]",
+    sizes: "(max-width: 1023px) 100vw, 33vw",
   },
   {
     id: "sirt-baskili-hoodie",
@@ -28,9 +28,9 @@ const SPOTLIGHTS = [
     href: "/urun/noctis-500-sirt-baskili-hoodie",
     src: "/images/products/noctis-500-sirt-baskili-hoodie-back.png",
     alt: "Gece lacivert NOCTIS 500 sırt baskılı ağır gramaj hoodie stüdyo çekimi",
-    colSpan: "lg:col-span-5",
-    aspectClass: "aspect-[4/5] lg:aspect-[4/5]",
-    sizes: "(max-width: 1023px) 100vw, 42vw",
+    colSpan: "",
+    aspectClass: "aspect-[4/5]",
+    sizes: "(max-width: 1023px) 100vw, 33vw",
   },
   {
     id: "ceket",
@@ -42,23 +42,9 @@ const SPOTLIGHTS = [
     href: "/magaza?kategori=ceket",
     src: "/images/products/vectis-twill-is-ceketi.png",
     alt: "Gece lacivert VECTIS 380 GSM twill iş ceketi stüdyo çekimi",
-    colSpan: "lg:col-span-5",
-    aspectClass: "aspect-[4/5] lg:aspect-[4/5]",
-    sizes: "(max-width: 1023px) 100vw, 42vw",
-  },
-  {
-    id: "kumas-pantolon",
-    eyebrow: "Kumaş Pantolon",
-    title: "RECTUS & AMPLUM",
-    description:
-      "Denim dışı 340–420 GSM dokuma; straight pileli antrasit ve baggy taş gabardin formlar.",
-    cta: "Pantolonları İncele",
-    href: "/magaza?kategori=pantolon",
-    src: "/images/products/rectus-straight-pileli-pantolon.png",
-    alt: "Antrasit ve füme tonlarında RECTUS pileli dokuma kumaş pantolon stüdyo çekimi",
-    colSpan: "lg:col-span-7",
-    aspectClass: "aspect-[4/5] lg:aspect-[16/10]",
-    sizes: "(max-width: 1023px) 100vw, 58vw",
+    colSpan: "",
+    aspectClass: "aspect-[4/5]",
+    sizes: "(max-width: 1023px) 100vw, 33vw",
   },
 ] as const;
 
@@ -92,7 +78,7 @@ export function CollectionSpotlights() {
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
           {SPOTLIGHTS.map((item) => (
             <ScrollReveal
               key={item.id}

@@ -8,7 +8,7 @@ import { buildOpenGraph } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Mağaza",
   description:
-    "KORA ağır gramajlı koleksiyonu: 280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler, twill ceketler ve dokuma kumaş pantolonlar.",
+    "KORA ağır gramajlı koleksiyonu: 280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve sweatshirtler ve twill ceketler.",
   alternates: {
     canonical: "/magaza",
   },
@@ -33,7 +33,7 @@ function CatalogFallback() {
             </h1>
             <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-ink-secondary">
               280–300 GSM baskılı ve basic tişörtler, 460–520 GSM hoodie ve
-              sweatshirtler, twill ceketler ve dokuma kumaş pantolonlar.
+              sweatshirtler ve twill ceketler.
             </p>
           </div>
           <p className="font-mono text-xs text-ink-secondary tabular-nums">
