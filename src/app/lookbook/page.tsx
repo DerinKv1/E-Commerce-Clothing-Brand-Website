@@ -5,18 +5,18 @@ import { buildOpenGraph } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Lookbook",
   description:
-    "KORA ağır gramajlı katmanlama önerileri. Beton & Kemik, Yıkamalı Antrasit ve Stüdyo Katmanları kombinlerini inceleyip tek tıkla sepete ekleyin.",
+    "Sayı 01 — Güneş, Beton & Sessiz Formlar. KORA'nın dört yeni editoryal karesini inceleyip parçaları tek dokunuşla sepete ekleyin.",
   alternates: {
     canonical: "/lookbook",
   },
   openGraph: buildOpenGraph({
     title: "Lookbook — KORA",
     description:
-      "Üç editoryal ağır gramajlı kombin: beden seçin, tek parça veya tüm kombini sepete ekleyin.",
+      "Dört editoryal ağır gramajlı kurgu: Beton & Güneş, Stüdyo Ağırlığı, Kemik & Haki ve Sakin Ufuk.",
     images: [
       {
-        url: "/images/lookbook/look-01-beton-kemik.png",
-        alt: "KORA Lookbook — Beton & Kemik ağır gramajlı kombin",
+        url: "/images/lookbook/look-01-beton-gunes.jpg",
+        alt: "KORA Lookbook — Beton & Güneş ağır gramajlı kombin",
       },
     ],
   }),

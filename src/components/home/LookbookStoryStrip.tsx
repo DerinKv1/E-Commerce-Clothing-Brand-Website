@@ -72,7 +72,7 @@ export function LookbookStoryStrip() {
               </p>
               <h2
                 id="lookbook-story-heading"
-                className="mt-2 font-display text-[clamp(1.875rem,1.4rem+1.8vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-ink"
+                className="mt-2 font-display text-[clamp(2.125rem,1.5rem+2vw,3.125rem)] leading-[1.04] font-normal tracking-[-0.015em] text-ink"
               >
                 Atmosferik katmanlar.
               </h2>
@@ -105,15 +105,15 @@ export function LookbookStoryStrip() {
                 <Link
                   key={look.id}
                   href={`/lookbook#${look.id}`}
-                  className="group flex flex-col border border-hairline bg-canvas transition-colors hover:border-border-control lg:w-[min(56vw,680px)] lg:shrink-0"
+                  className="group flex flex-col border border-hairline bg-canvas transition-colors hover:border-border-control lg:w-[min(36vw,440px)] lg:shrink-0"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-photo-bg lg:aspect-[16/10]">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-photo-bg">
                     <Image
                       src={look.image}
                       alt={look.alt}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 680px"
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 440px"
                       className="object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
                     />
                   </div>
@@ -122,7 +122,7 @@ export function LookbookStoryStrip() {
                       <p className="font-mono text-xs text-ink-muted tabular-nums">
                         Look {look.number}
                       </p>
-                      <h3 className="mt-1 font-display text-xl font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-accent-earth sm:text-2xl">
+                      <h3 className="mt-1 font-display text-2xl font-normal tracking-[-0.015em] text-ink transition-colors group-hover:text-accent-earth sm:text-[1.75rem]">
                         {look.title}
                       </h3>
                       <p className="mt-1.5 text-sm text-ink-secondary">

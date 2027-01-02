@@ -108,16 +108,15 @@ export function LookbookClient() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs font-medium tracking-[0.12em] text-ink-secondary uppercase">
-                KORA · 03 Kombin
+                Sayı 01 · 0{LOOKBOOK_ENTRIES.length} Görünüm
               </p>
-              <h1 className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1.05] font-medium tracking-[-0.025em] text-ink">
-                Lookbook
+              <h1 className="mt-3 font-display text-[clamp(2.75rem,1.8rem+3.5vw,4.75rem)] leading-[1.02] font-normal tracking-[-0.015em] text-ink">
+                Güneş, Beton &amp; Sessiz Formlar
               </h1>
-              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-secondary">
-                Aynı gün ışığında, ağır gramajlı pamuk yüzeylerin ton ve hacim
-                ilişkisini gösteren üç sade katmanlama kurgusu. Her parça için
-                bedeninizi ayrı seçebilir veya tüm kombini tek dokunuşla sepete
-                ekleyebilirsiniz.
+              <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                Brütalist gölgelerle sıcak stüdyo ışığı arasında dört sade
+                görünüm. Kiremit kırmızısı çizgiler, ağır pamuk dokusu ve günle
+                birlikte yaşayan kalıcı siluetler.
               </p>
             </div>
 
@@ -220,7 +219,7 @@ export function LookbookClient() {
                         </p>
                         <h2
                           id={`${entry.id}-heading`}
-                          className="mt-2 font-display text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+                          className="mt-2 font-display text-[clamp(2rem,1.5rem+1.6vw,3rem)] leading-[1.06] font-normal tracking-[-0.015em] text-ink"
                         >
                           {entry.title}
                         </h2>
