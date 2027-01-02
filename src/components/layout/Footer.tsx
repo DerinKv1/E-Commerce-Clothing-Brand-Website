@@ -38,7 +38,7 @@ export function Footer() {
           <div className="md:col-span-4">
             <Link
               href="/"
-              className="inline-block font-display text-xl font-semibold tracking-[0.18em] text-ink"
+              className="inline-block font-display text-[2.25rem] leading-none font-normal tracking-[0.14em] text-ink"
             >
               {BRAND_NAME}
             </Link>

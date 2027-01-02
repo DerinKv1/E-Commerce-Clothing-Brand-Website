@@ -5,7 +5,7 @@ import { buildOpenGraph } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Favoriler",
   description:
-    "KORA favori listeniz. Kaydettiğiniz baskılı ve basic tişört, hoodie, sweatshirt, ceket ve kumaş pantolonları görüntüleyin.",
+    "KORA favori listeniz. Kaydettiğiniz baskılı ve basic tişört, hoodie, sweatshirt ve ceketleri görüntüleyin.",
   robots: {
     index: false,
     follow: true,

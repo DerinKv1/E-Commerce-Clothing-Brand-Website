@@ -245,17 +245,6 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     coverImage: "/images/products/vectis-twill-is-ceketi.png",
     coverAlt: "VECTIS Gece Lacivert twill iş ceketi stüdyo görünümü",
   },
-  {
-    slug: "pantolon",
-    label: "Kumaş Pantolon",
-    shortLabel: "Pantolon",
-    description:
-      "Kot olmayan, straight pileli ve baggy gabardin formlarda dokuma günlük pantolonlar.",
-    gsmRange: "310–380 GSM",
-    priceRange: "₺2.890–₺3.190",
-    coverImage: "/images/products/rectus-straight-pileli-pantolon.png",
-    coverAlt: "RECTUS Antrasit straight pileli kumaş pantolon stüdyo görünümü",
-  },
 ];
 
 export const HOME_CATEGORIES: readonly CategoryMeta[] = CATEGORIES.slice(0, 4);
@@ -354,11 +343,6 @@ const ZIP_SIBLINGS = [
 const JACKET_SIBLINGS = [
   "vectis-twill-is-ceketi",
   "nimbus-teknik-ruzgarlik",
-] as const;
-
-const TROUSER_SIBLINGS = [
-  "rectus-straight-pileli-pantolon",
-  "amplum-baggy-gabardin-pantolon",
 ] as const;
 
 export const PRODUCTS: readonly Product[] = [
@@ -2298,72 +2282,6 @@ export const PRODUCTS: readonly Product[] = [
     careInstructions: STANDARD_CARE_WOVEN,
     shippingNote: STANDARD_SHIPPING_NOTE,
   },
-
-  // --- PANTOLON (2 — Kot değil, dokuma kumaş pantolon) ---
-  {
-    slug: "rectus-straight-pileli-pantolon",
-    sku: "KORA-PN-340-REC",
-    name: "RECTUS Straight Pileli Pantolon",
-    category: "pantolon",
-    series: "basic",
-    price: 3190,
-    gsmValue: 340,
-    gsmLabel: "340 GSM",
-    fabricLabel: "Dokuma Yün-Pamuk",
-    fit: "Straight",
-    color: "antrasit",
-    colorLabel: "Antrasit",
-    featured: true,
-    featuredOrder: 5,
-    releaseOrder: 31,
-    sizes: APPAREL_SIZES,
-    stock: { XS: 2, S: 4, M: 6, L: 5, XL: 2 },
-    siblingSlugs: TROUSER_SIBLINGS.filter((s) => s !== "rectus-straight-pileli-pantolon"),
-    image: "/images/products/rectus-straight-pileli-pantolon.png",
-    imageAlt: "Antrasit rengi RECTUS straight pileli dokuma kumaş pantolon",
-    detailImage: "/images/details/fabric-canvas-16oz.png",
-    detailAlt: "Sık dokuma kumaş pantolon yüzeyi makro dokusu",
-    detailCaption: "Sık dokuma gabardin-kumaş yüzey dokusu (temsili makro doku)",
-    description:
-      "Kot olmayan, dökümlü dokuma kumaştan düz (straight) paça pantolon. Ön çift pile detayı, ütülü orta çizgisi ve boxy hoodie/tişörtlerle kurduğu dengeli oranla günlük şık bir siluet sunar.",
-    composition: "%65 pamuk, %30 viskon, %5 yün karışımlı ağır dokuma kumaş (340 GSM).",
-    fitNotes:
-      "Straight kesim: kalçadan paçaya düz iner, ayakkabı üzerinde temiz kırılma yapar.",
-    careInstructions: STANDARD_CARE_WOVEN,
-    shippingNote: STANDARD_SHIPPING_NOTE,
-  },
-  {
-    slug: "amplum-baggy-gabardin-pantolon",
-    sku: "KORA-PN-380-AMP",
-    name: "AMPLUM Baggy Gabardin Pantolon",
-    category: "pantolon",
-    series: "basic",
-    price: 2890,
-    gsmValue: 380,
-    gsmLabel: "380 GSM",
-    fabricLabel: "Ağır Pamuk Gabardin",
-    fit: "Baggy",
-    color: "tas",
-    colorLabel: "Sıcak Taş",
-    featured: false,
-    featuredOrder: 25,
-    releaseOrder: 32,
-    sizes: APPAREL_SIZES,
-    stock: { XS: 2, S: 5, M: 7, L: 4, XL: 3 },
-    siblingSlugs: TROUSER_SIBLINGS.filter((s) => s !== "amplum-baggy-gabardin-pantolon"),
-    image: "/images/products/amplum-baggy-gabardin-pantolon.png",
-    imageAlt: "Sıcak Taş rengi AMPLUM geniş baggy gabardin kumaş pantolon",
-    detailImage: "/images/details/fabric-canvas-16oz.png",
-    detailAlt: "Ağır dokuma pamuklu gabardin makro dokusu",
-    detailCaption: "Ağır dokuma pamuklu gabardin yüzey dokusu (temsili makro doku)",
-    description:
-      "Sıcak Taş tonunda 380 GSM tok pamuk gabardin kumaştan geniş (baggy) kesim pantolon. Kot sertliği olmadan kendi ağırlığıyla dökülen rahat paça mimarisi.",
-    composition: "%100 pamuk, sık dokunmuş mat ağır gabardin (380 GSM).",
-    fitNotes:
-      "Baggy kesim: belden paçaya geniş ve rahat hacim. Daha dar bir oturuş için bir beden küçük düşünebilirsiniz.",
-    careInstructions: STANDARD_CARE_WOVEN,
-    shippingNote: STANDARD_SHIPPING_NOTE,
-  },
 ];
 
 export const FEATURED_PRODUCTS: readonly Product[] = PRODUCTS.filter(
@@ -2399,12 +2317,12 @@ export function getSiblingProducts(product: Product): Product[] {
 }
 
 const RELATED_CATEGORY_PRIORITY: Record<CategorySlug, readonly CategorySlug[]> = {
-  tisort: ["pantolon", "ceket", "hoodie", "basic-tisort"],
-  "basic-tisort": ["ceket", "pantolon", "hoodie", "zip-hoodie"],
-  hoodie: ["pantolon", "ceket", "tisort", "basic-tisort"],
-  sweatshirt: ["pantolon", "ceket", "basic-tisort", "tisort"],
-  "zip-hoodie": ["basic-tisort", "pantolon", "ceket", "tisort"],
-  ceket: ["pantolon", "basic-tisort", "tisort", "hoodie"],
+  tisort: ["ceket", "hoodie", "basic-tisort"],
+  "basic-tisort": ["ceket", "hoodie", "zip-hoodie"],
+  hoodie: ["ceket", "tisort", "basic-tisort"],
+  sweatshirt: ["ceket", "basic-tisort", "tisort"],
+  "zip-hoodie": ["basic-tisort", "ceket", "tisort"],
+  ceket: ["basic-tisort", "tisort", "hoodie"],
   pantolon: ["ceket", "tisort", "hoodie", "sweatshirt"],
 };
 

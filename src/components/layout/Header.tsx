@@ -129,7 +129,7 @@ export function Header() {
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className="inline-flex min-h-11 shrink-0 items-center px-1 font-display text-lg font-semibold tracking-[0.18em] text-ink"
+            className="inline-flex min-h-11 shrink-0 items-center px-1 font-display text-[1.75rem] leading-none font-normal tracking-[0.14em] text-ink sm:text-[2rem]"
           >
             {BRAND_NAME}
           </Link>

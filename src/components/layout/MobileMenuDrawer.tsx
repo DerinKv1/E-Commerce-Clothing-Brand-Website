@@ -24,7 +24,7 @@ export function MobileMenuDrawer() {
       <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
         <h2
           id="mobile-menu-title"
-          className="font-display text-lg font-semibold tracking-[0.18em] text-ink"
+          className="font-display text-[1.75rem] leading-none font-normal tracking-[0.14em] text-ink"
         >
           {BRAND_NAME}
         </h2>
