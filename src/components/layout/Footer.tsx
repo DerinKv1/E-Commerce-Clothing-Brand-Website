@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  COMPLETE_SPINNER_DONE_MS,
+  COMPLETE_SPINNER_LOADING_MS,
+  CompleteSpinnerButton,
+  type CompleteState,
+} from "@/components/microkit/complete-spinner-button";
 import { useToast } from "@/components/providers/ToastProvider";
 import { useAccessibleFormErrors } from "@/hooks/useAccessibleFormErrors";
 import { CATEGORIES } from "@/lib/catalog";
@@ -13,22 +19,51 @@ export function Footer() {
     useAccessibleFormErrors();
   const [email, setEmail] = useState("");
   const [confirmation, setConfirmation] = useState<string | null>(null);
+  const [submitState, setSubmitState] = useState<CompleteState>("idle");
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitState !== "idle") {
+      return;
+    }
+
     const form = event.currentTarget;
     if (!validateForm(form)) {
       setConfirmation(null);
       return;
     }
 
-    const message =
-      "Demo bülten kaydınız alındı. E-posta adresiniz kaydedilmedi.";
-    setConfirmation(message);
-    showToast("Demo bülten kaydınız alındı.", "success");
-    setEmail("");
-    form.reset();
-    resetErrors(form);
+    setConfirmation(null);
+    setSubmitState("loading");
+
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+
+    timerRef.current = window.setTimeout(() => {
+      const message =
+        "Demo bülten kaydınız alındı. E-posta adresiniz kaydedilmedi.";
+      setSubmitState("done");
+      setConfirmation(message);
+      showToast("Demo bülten kaydınız alındı.", "success");
+      setEmail("");
+      form.reset();
+      resetErrors(form);
+
+      timerRef.current = window.setTimeout(() => {
+        setSubmitState("idle");
+        timerRef.current = null;
+      }, COMPLETE_SPINNER_DONE_MS);
+    }, COMPLETE_SPINNER_LOADING_MS);
   };
 
   return (
@@ -168,12 +203,15 @@ export function Footer() {
                 </p>
               </div>
 
-              <button
+              <CompleteSpinnerButton
                 type="submit"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-[2px] bg-ink px-5 py-3 text-sm font-medium text-elevated transition-colors hover:bg-accent-earth"
+                fullWidth
+                state={submitState}
+                loadingLabel="Abone olunuyor"
+                doneLabel="Abone olundu"
               >
                 Abone ol (Demo)
-              </button>
+              </CompleteSpinnerButton>
 
               <p
                 aria-live="polite"

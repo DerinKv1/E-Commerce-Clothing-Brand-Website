@@ -4,41 +4,67 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import {
+  GlidePillTabs,
+  type GlidePillTabItem,
+} from "@/components/microkit/glide-pill-tabs";
 import { useOverlay } from "@/components/providers/OverlayProvider";
 import { useStore } from "@/components/providers/StoreProvider";
 import { BRAND_NAME } from "@/lib/site";
 
-interface NavItem {
-  label: string;
-  href: string;
+interface NavItem extends GlidePillTabItem {
   category?: string;
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Mağaza", href: "/magaza" },
-  { label: "Baskılı", href: "/magaza?kategori=tisort", category: "tisort" },
+  { key: "magaza", label: "Mağaza", href: "/magaza" },
   {
+    key: "tisort",
+    label: "Baskılı",
+    href: "/magaza?kategori=tisort",
+    category: "tisort",
+  },
+  {
+    key: "basic-tisort",
     label: "Basic",
     href: "/magaza?kategori=basic-tisort",
     category: "basic-tisort",
   },
-  { label: "Hoodie", href: "/magaza?kategori=hoodie", category: "hoodie" },
-  { label: "Ceket", href: "/magaza?kategori=ceket", category: "ceket" },
-  { label: "Lookbook", href: "/lookbook" },
+  {
+    key: "hoodie",
+    label: "Hoodie",
+    href: "/magaza?kategori=hoodie",
+    category: "hoodie",
+  },
+  {
+    key: "ceket",
+    label: "Ceket",
+    href: "/magaza?kategori=ceket",
+    category: "ceket",
+  },
+  { key: "lookbook", label: "Lookbook", href: "/lookbook" },
 ];
 
-function isNavItemActive(
-  item: NavItem,
+function getActiveNavKey(
   pathname: string,
   activeCategory: string | null
-): boolean {
-  if (item.href === "/lookbook") {
-    return pathname === "/lookbook";
+): string | null {
+  for (const item of NAV_ITEMS) {
+    if (item.href === "/lookbook" && pathname === "/lookbook") {
+      return item.key;
+    }
+    if (
+      item.category &&
+      pathname === "/magaza" &&
+      activeCategory === item.category
+    ) {
+      return item.key;
+    }
+    if (!item.category && item.href === "/magaza" && pathname === "/magaza" && !activeCategory) {
+      return item.key;
+    }
   }
-  if (item.category) {
-    return pathname === "/magaza" && activeCategory === item.category;
-  }
-  return pathname === "/magaza" && !activeCategory;
+  return null;
 }
 
 function DesktopNavLinks({
@@ -49,26 +75,10 @@ function DesktopNavLinks({
   activeCategory: string | null;
 }) {
   return (
-    <ul className="flex items-center gap-1 lg:gap-2">
-      {NAV_ITEMS.map((item) => {
-        const active = isNavItemActive(item, pathname, activeCategory);
-        return (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap px-2.5 text-sm transition-colors ${
-                active
-                  ? "border-b border-ink font-medium text-ink"
-                  : "border-b border-transparent text-ink-secondary hover:text-ink"
-              }`}
-            >
-              {item.label}
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <GlidePillTabs
+      items={NAV_ITEMS}
+      activeKey={getActiveNavKey(pathname, activeCategory)}
+    />
   );
 }
 
@@ -135,7 +145,7 @@ export function Header() {
           </Link>
         </div>
 
-        <nav aria-label="Ana menü" className="hidden lg:block">
+        <nav aria-label="Ana menü" className="hidden min-w-0 lg:block">
           <Suspense
             fallback={
               <DesktopNavLinks pathname={pathname} activeCategory={null} />
