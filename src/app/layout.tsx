@@ -17,7 +17,9 @@ import { BRAND_NAME, DEFAULT_OG_IMAGE, SITE_URL, buildOpenGraph } from "@/lib/si
 import "./globals.css";
 
 const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
+const OPEN_SAUCE_FONTS_HREF =
+  "https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans:vf@latest/latin-wght-normal.css";
 
 const DEFAULT_TITLE = "KORA — Ağır Gramajlı Günlük Formlar";
 const DEFAULT_DESCRIPTION =
@@ -57,6 +59,8 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={OPEN_SAUCE_FONTS_HREF} />
       </head>
       <body className="overflow-x-clip bg-canvas font-sans text-ink antialiased">
         <SmoothScrollProvider />

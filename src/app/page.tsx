@@ -12,7 +12,7 @@ import { ManifestoSection } from "@/components/home/ManifestoSection";
 import { ScrollReveal } from "@/components/motion/EditorialChoreography";
 import Magnet from "@/components/react-bits/Magnet";
 import { PRODUCTS } from "@/lib/catalog";
-import { BRAND_CITY, BRAND_NAME, BRAND_TAGLINE, SITE_URL } from "@/lib/site";
+import { BRAND_CITY, BRAND_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
@@ -46,11 +46,11 @@ export default function HomePage() {
             <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
               {BRAND_CITY} · Ağır Gramajlı Günlük Giyim
             </p>
-            <HeroHeadline text={BRAND_TAGLINE} />
+            <HeroHeadline text="Üzerinizde Ağırlığını Hissedin" />
             <p className="mt-5 max-w-[46ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
-              280–300 GSM baskılı ve basic penye süprem tişörtler, 460–520 GSM
-              French Terry üstler, twill ceketler ve dökümlü kumaş pantolonlar.
-              Gürültüden uzak, kalıcı günlük formlar.
+              Abartıdan uzak, günle birlikte yaşayan parçalar. Omuzda tok duran
+              pamuk, zamana direnen kalıplar ve her detayı düşünülmüş yalın bir
+              gardırop.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">

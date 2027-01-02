@@ -19,7 +19,7 @@ export function HeroHeadline({ text }: HeroHeadlineProps) {
       stepDuration={0.35}
       blur={5}
       distance={14}
-      className="mt-3 font-display text-[clamp(2.25rem,1.5rem+3.2vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.03em] text-ink"
+      className="mt-3 font-display text-[clamp(2.75rem,1.8rem+3.8vw,5rem)] leading-[1.02] font-normal tracking-[-0.015em] text-ink"
     />
   );
 }
