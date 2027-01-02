@@ -112,10 +112,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
           <ScrollReveal y={18}>
-            <div className="flex items-center justify-between border-b border-elevated/15 pb-5">
-              <p className="font-mono text-xs font-medium tracking-[0.14em] text-elevated/70 uppercase">
-                Kapsül 02 · {BRAND_CITY}
-              </p>
+            <div className="flex items-center justify-end border-b border-elevated/15 pb-5">
               <p className="font-mono text-xs text-elevated/65 tabular-nums">
                 {PRODUCTS.length} Temel Parça
               </p>

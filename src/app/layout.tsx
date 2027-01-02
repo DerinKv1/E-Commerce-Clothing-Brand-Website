@@ -6,6 +6,7 @@ import { MobileMenuDrawer } from "@/components/layout/MobileMenuDrawer";
 import { CartDrawer } from "@/components/overlays/CartDrawer";
 import { SearchModal } from "@/components/overlays/SearchModal";
 import { SizeGuideModal } from "@/components/overlays/SizeGuideModal";
+import ClickEffects from "@/components/motion/ClickEffects";
 import { EditorialProgressRail } from "@/components/motion/EditorialChoreography";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
@@ -69,6 +70,7 @@ export default function RootLayout({
             <ToastProvider>
               <OverlayProvider>
                 <EditorialProgressRail />
+                <ClickEffects />
                 <a href="#main-content" className="skip-link">
                   İçeriğe geç
                 </a>
