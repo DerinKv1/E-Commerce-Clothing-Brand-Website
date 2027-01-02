@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CircleFillButton } from "@/components/microkit/circle-fill-button";
 import { ScrollReveal } from "@/components/motion/EditorialChoreography";
 
 const SPOTLIGHTS = [
@@ -69,13 +70,13 @@ export function CollectionSpotlights() {
             </h2>
           </div>
 
-          <Link
+          <CircleFillButton
             href="/magaza?kategori=tisort"
-            className="inline-flex min-h-11 items-center gap-1.5 self-start border-b border-border-control pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:text-accent-earth sm:self-auto"
+            className="self-start sm:self-auto"
           >
             <span>Baskılı Tişörtleri Gör</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </CircleFillButton>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">

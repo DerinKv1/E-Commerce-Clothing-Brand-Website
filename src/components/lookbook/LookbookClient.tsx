@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plus, Ruler, ShoppingBag } from "lucide-react";
+import { CircleFillButton } from "@/components/microkit/circle-fill-button";
 import { useOverlay } from "@/components/providers/OverlayProvider";
 import { useStore } from "@/components/providers/StoreProvider";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -438,13 +439,10 @@ export function LookbookClient() {
               Tüm 61 parçayı filtreleyerek keşfedin
             </h2>
           </div>
-          <Link
-            href="/magaza"
-            className="inline-flex min-h-12 items-center gap-2 rounded-[2px] border border-ink bg-elevated px-6 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-elevated"
-          >
-            Mağazaya Git
+          <CircleFillButton href="/magaza">
+            <span>Mağazaya Git</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </CircleFillButton>
         </div>
       </section>
     </div>

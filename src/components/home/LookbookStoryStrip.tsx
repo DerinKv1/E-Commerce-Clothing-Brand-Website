@@ -6,6 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import { CircleFillButton } from "@/components/microkit/circle-fill-button";
 import { LOOKBOOK_ENTRIES } from "@/lib/lookbook";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,13 +87,10 @@ export function LookbookStoryStrip() {
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                 {String(LOOKBOOK_ENTRIES.length).padStart(2, "0")}
               </p>
-              <Link
-                href="/lookbook"
-                className="inline-flex min-h-11 items-center gap-1.5 border-b border-border-control pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:text-accent-earth"
-              >
+              <CircleFillButton href="/lookbook">
                 <span>Tüm Lookbook</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </CircleFillButton>
             </div>
           </div>
 

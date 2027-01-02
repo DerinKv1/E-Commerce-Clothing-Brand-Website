@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CircleFillButton } from "@/components/microkit/circle-fill-button";
 import { PRODUCTS } from "@/lib/catalog";
 import { formatTRY } from "@/lib/format";
 
@@ -36,15 +37,12 @@ export function FlagshipShowcase() {
             </h2>
           </div>
 
-          <Link
-            href="/magaza"
-            className="inline-flex min-h-11 items-center gap-1.5 self-start border-b border-border-control pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink hover:text-accent-earth sm:self-auto"
-          >
+          <CircleFillButton href="/magaza" className="self-start sm:self-auto">
             <span className="tabular-nums">
               Tüm Koleksiyon ({PRODUCTS.length})
             </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </CircleFillButton>
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
