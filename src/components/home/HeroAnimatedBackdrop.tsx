@@ -20,20 +20,20 @@ export function HeroAnimatedBackdrop() {
       className="pointer-events-none absolute inset-0 overflow-hidden bg-[#efeae1]"
     >
       <Silk
-        speed={2.2}
+        speed={5.5}
         scale={1.15}
-        color="#DDD5C7"
+        color="#D6CEC0"
         sheenColor="#FAF8F4"
         noiseIntensity={0.65}
         rotation={-0.38}
-        sheen={0.38}
-        depth={0.58}
-        glow={0.08}
-        ripple={0.22}
-        wave={0.32}
+        sheen={0.48}
+        depth={0.72}
+        glow={0.1}
+        ripple={0.42}
+        wave={0.72}
         lightMode={true}
         mouseInteraction={!reducedMotion}
-        interactionStrength={0.6}
+        interactionStrength={0.75}
         clickRipple={false}
         intro={true}
         fade={0.3}

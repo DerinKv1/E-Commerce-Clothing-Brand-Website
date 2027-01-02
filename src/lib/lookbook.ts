@@ -44,10 +44,10 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
     title: "Kemik & Haki",
     subtitle: "Sıcak kireçtaşı, rahat oran",
     description:
-      "Düşük omuzlu, tok yakalı beyaz-kemik süprem tişört; toprak ve haki tonlarla kurulan dingin denge. Günle birlikte yumuşayan ama formunu kaybetmeyen yalın bir kurgu.",
+      "Düşük omuzlu beyaz-kemik süprem tişört üzerine açık kullanılan 480 GSM sıcak taş fermuarlı hoodie. Toprak ve haki tonlarla kurulan dingin, katmanlı bir denge.",
     image: "/images/lookbook/look-03-kemik-haki.jpg",
-    alt: "Look 03: Sıcak kireçtaşı tonlu stüdyoda baskılı kemik tişört ve haki pantolonlu model",
-    productSlugs: ["janus-290-kemik-tisort"],
+    alt: "Look 03: Sıcak kireçtaşı tonlu stüdyoda baskılı kemik tişört ve taş fermuarlı hoodie giyen model",
+    productSlugs: ["janus-290-kemik-tisort", "tas-480-zip-hoodie"],
   },
   {
     id: "look-04",
