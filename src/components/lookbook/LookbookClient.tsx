@@ -235,7 +235,7 @@ export function LookbookClient() {
 
                     <div className="mt-7 flex items-center justify-between gap-4">
                       <h3 className="font-mono text-xs font-medium tracking-[0.08em] text-ink-secondary uppercase">
-                        Kombindeki Parçalar
+                        {products.length > 1 ? "Kombindeki Parçalar" : "Görünümdeki Parça"}
                       </h3>
                       <button
                         type="button"
@@ -397,7 +397,7 @@ export function LookbookClient() {
                       })}
                     </ul>
 
-                    {/* One-click full look action */}
+                    {/* One-click look / piece action */}
                     <div className="mt-6 space-y-3">
                       <button
                         type="button"
@@ -405,7 +405,11 @@ export function LookbookClient() {
                         className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-ink px-6 py-3 text-sm font-medium text-elevated transition-colors hover:bg-accent-earth"
                       >
                         <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                        <span>Tüm Kombini Sepete Ekle</span>
+                        <span>
+                          {products.length > 1
+                            ? "Tüm Kombini Sepete Ekle"
+                            : "Sepete Ekle"}
+                        </span>
                         <span className="font-mono text-xs tabular-nums text-elevated/90">
                           · {formatTRY(lookTotal)}
                         </span>
@@ -430,7 +434,7 @@ export function LookbookClient() {
             <p className="font-mono text-xs font-medium tracking-[0.12em] text-ink-secondary uppercase">
               Koleksiyon
             </p>
-            <h2 className="mt-1.5 font-display text-2xl font-medium tracking-tight text-ink">
+            <h2 className="mt-1.5 font-display text-2xl font-normal tracking-tight text-ink">
               Tüm 63 parçayı filtreleyerek keşfedin
             </h2>
           </div>

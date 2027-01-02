@@ -23,7 +23,7 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
       "Koyu betonun sertliğiyle ağır pamuk yüzeyin sakinliğini buluşturan açılış karesi. Kiremit kırmızısı güneş detayı, sade siyah-beyaz çizgilerle günlük forma karakter katıyor.",
     image: "/images/lookbook/look-01-beton-gunes.jpg",
     alt: "Look 01: Brütalist beton altında papatya ve kırmızı güneş baskılı ağır gramajlı tişört",
-    productSlugs: ["grower-290-kemik-tisort", "vectis-twill-is-ceketi"],
+    productSlugs: ["grower-290-kemik-tisort"],
   },
   {
     id: "look-02",
@@ -35,7 +35,7 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
       "480 GSM şardonsuz kemik hoodie'nin omuzda kendi ağırlığıyla kurduğu mimari duruş. İnce sürreal çizgi baskısı ve sıcak nötr stüdyo ışığıyla gürültüden uzak, net bir katman.",
     image: "/images/lookbook/look-02-studyo-agirligi.jpg",
     alt: "Look 02: Sıcak nötr stüdyoda kemik rengi ağır gramajlı baskılı hoodie giyen model",
-    productSlugs: ["luna-480-kemik-hoodie", "beyaz-280-boxy-basic-tee"],
+    productSlugs: ["luna-480-kemik-hoodie"],
   },
   {
     id: "look-03",
@@ -47,7 +47,7 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
       "Düşük omuzlu, tok yakalı beyaz-kemik süprem tişört; toprak ve haki tonlarla kurulan dingin denge. Günle birlikte yumuşayan ama formunu kaybetmeyen yalın bir kurgu.",
     image: "/images/lookbook/look-03-kemik-haki.jpg",
     alt: "Look 03: Sıcak kireçtaşı tonlu stüdyoda baskılı kemik tişört ve haki pantolonlu model",
-    productSlugs: ["janus-290-kemik-tisort", "tas-480-zip-hoodie"],
+    productSlugs: ["janus-290-kemik-tisort"],
   },
   {
     id: "look-04",
@@ -59,7 +59,7 @@ export const LOOKBOOK_ENTRIES: readonly LookbookEntry[] = [
       "Krem tonlu ağır pamuk gövde üzerinde kiremit yelkenli ve güneş illüstrasyonu. Abartıdan uzak, tek başına yeterli bir günlük parça.",
     image: "/images/lookbook/look-04-sakin-ufuk.jpg",
     alt: "Look 04: Sade duvara yaslanmış krem rengi kağıt gemi baskılı tişört giyen model",
-    productSlugs: ["voyage-280-beyaz-tisort", "zeytin-280-boxy-tee"],
+    productSlugs: ["voyage-280-beyaz-tisort"],
   },
 ];
 
