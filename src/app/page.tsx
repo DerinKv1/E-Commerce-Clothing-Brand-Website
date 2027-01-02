@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { CollectionSpotlights } from "@/components/home/CollectionSpotlights";
@@ -6,7 +7,6 @@ import { FabricLabSection } from "@/components/home/FabricLabSection";
 import { FlagshipShowcase } from "@/components/home/FlagshipShowcase";
 import { HeroAnimatedBackdrop } from "@/components/home/HeroAnimatedBackdrop";
 import { HeroHeadline } from "@/components/home/HeroHeadline";
-import { LandingNewsletterForm } from "@/components/home/LandingNewsletterForm";
 import { LookbookStoryStrip } from "@/components/home/LookbookStoryStrip";
 import { ManifestoSection } from "@/components/home/ManifestoSection";
 import { ScrollReveal } from "@/components/motion/EditorialChoreography";
@@ -105,75 +105,80 @@ export default function HomePage() {
       {/* Chapter 05 — 4 Model-Free Flagship Pieces */}
       <FlagshipShowcase />
 
-      {/* Chapter 06 — Dark Final Manifesto CTA Band + Inline Demo Newsletter */}
+      {/* Chapter 06 — Editorial Final CTA Band */}
       <section
         aria-labelledby="landing-final-cta-heading"
         className="bg-ink text-elevated"
       >
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
           <ScrollReveal y={18}>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="flex items-center justify-between border-b border-elevated/15 pb-5">
+              <p className="font-mono text-xs font-medium tracking-[0.14em] text-elevated/70 uppercase">
+                Kapsül 02 · {BRAND_CITY}
+              </p>
+              <p className="font-mono text-xs text-elevated/65 tabular-nums">
+                {PRODUCTS.length} Temel Parça
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
               <div className="lg:col-span-7">
-                <p className="font-mono text-xs font-medium tracking-[0.14em] text-elevated/70 uppercase">
-                  Kapsül 02 · {BRAND_CITY}
-                </p>
                 <h2
                   id="landing-final-cta-heading"
-                  className="mt-4 font-display text-[clamp(2rem,1.4rem+2.5vw,3.5rem)] leading-[1.06] font-medium tracking-[-0.03em] text-elevated"
+                  className="font-display text-[clamp(2.75rem,1.8rem+4vw,5.25rem)] leading-[0.98] font-normal tracking-[-0.02em] text-elevated"
                 >
-                  Gardıropta gürültü yok. Sadece kalıcı formlar.
+                  Az parça.
+                  <br />
+                  Ağır doku.
+                  <br />
+                  Kalıcı form.
                 </h2>
-                <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-elevated/75 sm:text-base">
-                  Tüm koleksiyon {PRODUCTS.length} temel parçadan oluşur. Her
-                  parça kendi gramajıyla seçildi; mağazada sadece ürünün
-                  kendisini ve dokuyu görürsünüz.
+                <p className="mt-7 max-w-[46ch] text-base leading-relaxed text-elevated/75 sm:text-lg">
+                  Her siluet kendi gramajında dokundu. Abartısız, zamansız ve
+                  her gün giyilecek kadar sağlam.
                 </p>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-10 flex flex-wrap items-center gap-6">
                   <Link
                     href="/magaza"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-elevated px-6 text-sm font-medium text-ink transition-colors hover:bg-surface"
+                    className="inline-flex min-h-13 items-center gap-2.5 rounded-[2px] bg-elevated px-7 text-sm font-medium text-ink transition-colors hover:bg-surface"
                   >
                     <span>Mağazayı Keşfet</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/lookbook"
-                    className="inline-flex min-h-12 items-center rounded-[2px] border border-elevated/35 bg-transparent px-6 text-sm font-medium text-elevated transition-colors hover:border-elevated hover:bg-elevated/10"
+                    className="inline-flex min-h-11 items-center gap-1.5 border-b border-elevated/40 pb-1 text-sm font-medium text-elevated transition-colors hover:border-elevated"
                   >
-                    Lookbook
+                    <span>Lookbook&apos;u Gör</span>
                   </Link>
                 </div>
-
-                <LandingNewsletterForm />
               </div>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-elevated/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                <div>
-                  <p className="font-mono text-2xl font-medium text-elevated tabular-nums sm:text-3xl">
-                    {PRODUCTS.length}
-                  </p>
-                  <p className="mt-1 font-mono text-xs tracking-[0.08em] text-elevated/65 uppercase">
-                    Temel Parça
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-2xl font-medium text-elevated tabular-nums sm:text-3xl">
-                    460–520
-                  </p>
-                  <p className="mt-1 font-mono text-xs tracking-[0.08em] text-elevated/65 uppercase">
-                    GSM Terry
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-2xl font-medium text-elevated tabular-nums sm:text-3xl">
-                    280–300
-                  </p>
-                  <p className="mt-1 font-mono text-xs tracking-[0.08em] text-elevated/65 uppercase">
-                    GSM Süprem
-                  </p>
-                </div>
+              <div className="lg:col-span-5">
+                <figure className="mx-auto max-w-sm lg:ml-auto lg:mr-0">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden border border-elevated/15 bg-elevated/5">
+                    <Image
+                      src="/images/lookbook/look-01-beton-gunes.jpg"
+                      alt="KORA Beton & Güneş ağır gramajlı koleksiyon karesi"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1023px) 100vw, 420px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] tracking-[0.1em] text-elevated/60 uppercase">
+                    <span>Sayı 01 · Beton &amp; Güneş</span>
+                    <span>290 GSM</span>
+                  </figcaption>
+                </figure>
               </div>
+            </div>
+
+            <div className="mt-16 grid grid-cols-1 gap-4 border-t border-elevated/15 pt-6 font-mono text-xs tracking-[0.08em] text-elevated/65 uppercase sm:grid-cols-3">
+              <p>İstanbul Stüdyo Üretimi</p>
+              <p className="sm:text-center">460–520 GSM French Terry</p>
+              <p className="sm:text-right">280–300 GSM Penye Süprem</p>
             </div>
           </ScrollReveal>
         </div>

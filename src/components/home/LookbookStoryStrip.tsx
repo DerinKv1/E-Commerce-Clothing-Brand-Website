@@ -63,9 +63,9 @@ export function LookbookStoryStrip() {
       aria-labelledby="lookbook-story-heading"
       className="border-b border-hairline bg-canvas lg:h-[220svh]"
     >
-      <div className="overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
-        <div className="mx-auto flex w-full max-w-7xl flex-col px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-20">
-          <div className="flex flex-col gap-4 border-b border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="overflow-hidden lg:sticky lg:top-16 lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-start">
+        <div className="mx-auto flex w-full max-w-7xl flex-col px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-10">
+          <div className="flex flex-col gap-4 border-b border-hairline pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase">
                 04 / Lookbook
@@ -96,16 +96,16 @@ export function LookbookStoryStrip() {
             </div>
           </div>
 
-          <div className="mt-8 lg:mt-10">
+          <div className="mt-6 lg:mt-8">
             <div
               ref={trackRef}
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:flex lg:w-max lg:flex-nowrap lg:gap-8"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:flex lg:w-max lg:flex-nowrap lg:gap-7"
             >
               {LOOKBOOK_ENTRIES.map((look) => (
                 <Link
                   key={look.id}
                   href={`/lookbook#${look.id}`}
-                  className="group flex flex-col border border-hairline bg-canvas transition-colors hover:border-border-control lg:w-[min(36vw,440px)] lg:shrink-0"
+                  className="group flex flex-col border border-hairline bg-canvas transition-colors hover:border-border-control lg:w-[min(28vw,340px)] lg:shrink-0"
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-photo-bg">
                     <Image
@@ -113,7 +113,7 @@ export function LookbookStoryStrip() {
                       alt={look.alt}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 440px"
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 340px"
                       className="object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
                     />
                   </div>
